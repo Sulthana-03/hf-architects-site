@@ -13751,9 +13751,9 @@ padding-left: 35px;
     top: 50%;
     left: 50%;
     z-index: 3;
-    width: 72px;
-    height: 72px;
-    padding: 8px;
+    width: 56px;
+    height: 56px;
+    padding: 6px;
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -13761,7 +13761,7 @@ padding-left: 35px;
     color: #fff;
     background: rgb(145, 197, 236, .8);
     color: #fff;
-    font-size: 11px;
+    font-size: 9px;
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: .02em;
@@ -14582,9 +14582,9 @@ padding-left: 35px;
 
     /* Keep zoom icon visible on touch devices */
     .project-zoom {
-        width: 62px;
-        height: 62px;
-        font-size: 10px;
+        width: 52px;
+        height: 52px;
+        font-size: 9px;
         opacity: 1;
         transform: translate(-50%, -50%) scale(0.85);
     }
