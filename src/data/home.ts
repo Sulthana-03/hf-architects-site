@@ -17,7 +17,7 @@ export const heroSlides = [
 ];
 
 export const serviceTiles = [
-  { title: "Interior", image: "/images/service-three/service2.webp", href: "/services/interior-design" },
-  { title: "Architectural", image: "/images/service-three/service1.webp", href: "/services/architectural-design" },
-  { title: "Landscape", image: "/images/service-three/service3.webp", href: "/services/landscape-design" },
+  { title: "Commercial", image: "/images/service-commercial-tile.webp", href: "/services/commercial-design" },
+  { title: "Residential", image: "/images/service-residential-tile.webp", href: "/services/residential-design" },
+  { title: "Graphics", image: "/images/service-graphics-tile.webp", href: "/services/graphic-design" },
 ];

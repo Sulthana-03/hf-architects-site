@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import PageBanner from "@/components/layout/PageBanner";
+import JsonLd from "@/components/seo/JsonLd";
 import ContactSection from "@/components/sections/ContactSection";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
@@ -14,7 +14,16 @@ export const metadata: Metadata = pageMetadata({
 export default function ContactPage() {
   return (
     <>
-      <PageBanner title="Contact Us" crumb="Contact Us" />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+            { "@type": "ListItem", position: 2, name: "Contact Us" },
+          ],
+        }}
+      />
       <ContactSection />
     </>
   );

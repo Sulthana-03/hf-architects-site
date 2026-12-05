@@ -2,7 +2,7 @@ import Link from "next/link";
 import Img from "@/components/ui/Img";
 import { serviceTiles } from "@/data/home";
 
-/** Three full-width Interior / Architectural / Landscape tiles on the home page. */
+/** Three full-width Commercial / Residential / Graphics tiles on the home page. */
 export default function ServiceTiles() {
   return (
     <section className="news bg-alt">

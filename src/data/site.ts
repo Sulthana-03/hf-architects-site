@@ -22,13 +22,14 @@ export const navLinks = [
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 /** Header uses Tabler icons, footer uses Font Awesome brands. */
 export const headerSocial = [
   { label: "facebook", href: "#", icon: "ti-brand-facebook" },
   { label: "instagram", href: "#", icon: "ti-brand-instagram" },
-  { label: "youtube", href: "#", icon: "ti-brand-youtube" },
+  { label: "linkedin", href: "#", icon: "ti-brand-linkedin" },
 ];
 
 export const footerSocial = [
@@ -40,5 +41,5 @@ export const footerSocial = [
 export const mobileSocial = [
   { label: "Instagram", href: "#" },
   { label: "Facebook", href: "#" },
-  { label: "Youtube", href: "#" },
+  { label: "LinkedIn", href: "#" },
 ];

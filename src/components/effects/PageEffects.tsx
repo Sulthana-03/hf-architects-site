@@ -111,8 +111,27 @@ export default function PageEffects() {
       });
     });
 
+    // Images and fonts change the page height after the triggers were measured. Re-measure
+    // so reveal animations never stay hidden and smooth scrolling knows the real page length.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const remeasure = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        ScrollTrigger.refresh();
+        lenisRef.current?.resize();
+      }, 150);
+    };
+    const observer = new ResizeObserver(remeasure);
+    observer.observe(document.body);
+    window.addEventListener("load", remeasure);
+    const early = [setTimeout(remeasure, 400), setTimeout(remeasure, 1500)];
+
     return () => {
       cancelled = true;
+      clearTimeout(timer);
+      early.forEach(clearTimeout);
+      observer.disconnect();
+      window.removeEventListener("load", remeasure);
       ctx.revert();
     };
   }, [pathname]);

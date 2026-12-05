@@ -31,6 +31,7 @@ svg {
 
 /* Fluid text that main.css leaves at desktop size on phones */
 .contact-form__content-intro h2,
+.contact-form__content-intro h1,
 .contact-form__content-intro p {
   line-height: 1.25;
 }
@@ -87,7 +88,8 @@ svg {
     padding-top: 100px !important;
     padding-bottom: 60px !important;
   }
-  .contact-form__content-intro h2 {
+  .contact-form__content-intro h2,
+  .contact-form__content-intro h1 {
     font-size: clamp(26px, 7vw, 34px);
   }
   .contact-form__main {
@@ -146,4 +148,52 @@ dd,
 h1, h2, h3, h4, h5, h6 {
   -webkit-hyphens: manual;
   hyphens: manual;
+}
+
+/* Contact page has no banner: leave room for the fixed header above the form */
+.contact-form .contact-form__inner--page {
+  padding-top: clamp(120px, 13vw, 190px);
+}
+.contact-form__content-intro h1 {
+  margin: 0;
+}
+
+/* Keep the banner title readable now that the photo behind it is clearer */
+.service-banner__intro h1 {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* Menu stays readable over any banner photo */
+.header:not(.sticky-header) .navbar__item a {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* Home service tiles: titles stay readable on any photo */
+.news .news__name h3 {
+  margin: 0;
+  padding: 8px 22px;
+  font-size: clamp(14px, 1.1vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: rgba(10, 10, 12, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* home tiles: a thin white gap between the three photos instead of heavy black bars */
+.news.bg-alt {
+  background-color: #fff;
+}
+.news .row {
+  --bs-gutter-x: 12px;
+}
+.news .container-fluid {
+  padding-inline: 0;
+}
+@media (max-width: 767px) {
+  .news .row {
+    --bs-gutter-y: 12px;
+  }
 }

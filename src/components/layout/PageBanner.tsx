@@ -11,7 +11,18 @@ export type Crumb = { label: string; href?: string };
  * Renders the page's only <h1> and a matching BreadcrumbList for search engines.
  * `crumb` (a string) is shorthand for a single trailing crumb after "Home".
  */
-export default function PageBanner({ title, crumb, crumbs }: { title: string; crumb?: string; crumbs?: Crumb[] }) {
+export default function PageBanner({
+  title,
+  crumb,
+  crumbs,
+  image: imageProp,
+}: {
+  title: string;
+  crumb?: string;
+  crumbs?: Crumb[];
+  image?: string;
+}) {
+  const image = imageProp ?? "/images/bg-three.webp";
   const trail: Crumb[] = [{ label: "Home", href: "/" }, ...(crumbs ?? [{ label: crumb ?? title }])];
 
   return (
@@ -48,7 +59,7 @@ export default function PageBanner({ title, crumb, crumbs }: { title: string; cr
         </div>
       </div>
       <div className="service-banner-bg">
-        <Img src="/images/bg-three.webp" alt="" className="flip-img" priority />
+        <Img src={image} alt="" className="flip-img" priority />
       </div>
     </section>
   );

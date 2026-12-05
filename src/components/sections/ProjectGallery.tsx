@@ -4,11 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Img from "@/components/ui/Img";
 import type { GalleryImage } from "@/data/projects";
 
-/** Responsive image grid with an accessible full-screen lightbox. */
+/** Sideways-scrolling photo gallery with an accessible full-screen viewer. */
 export default function ProjectGallery({ images, title }: { images: GalleryImage[]; title: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
+  const track = useRef<HTMLUListElement>(null);
   const count = images.length;
 
   const show = (i: number) => {
@@ -20,6 +21,11 @@ export default function ProjectGallery({ images, title }: { images: GalleryImage
     lastFocus.current?.focus();
   }, []);
   const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + count) % count)), [count]);
+
+  const scrollBy = (dir: number) => {
+    const el = track.current;
+    if (el) el.scrollBy({ left: dir * Math.max(280, el.clientWidth * 0.8), behavior: "smooth" });
+  };
 
   useEffect(() => {
     if (open === null) return;
@@ -40,34 +46,38 @@ export default function ProjectGallery({ images, title }: { images: GalleryImage
   return (
     <section className="pd-section pd-gallery" aria-labelledby="pd-gallery-title">
       <div className="pd-container">
-        <div className="pd-section-head fade-up">
-          <span className="pd-eyebrow">Gallery</span>
-          <h2 id="pd-gallery-title" className="pd-heading">
-            {title} — gallery
-          </h2>
-          <p className="pd-gallery__intro">{count} views of this project. Select any photo to enlarge it.</p>
+        <div className="pd-gallery__head fade-up">
+          <div>
+            <span className="pd-eyebrow">Gallery</span>
+            <h2 id="pd-gallery-title" className="pd-heading">
+              {title} — gallery
+            </h2>
+            <p className="pd-gallery__intro">Scroll sideways to browse. Select any photo to enlarge it.</p>
+          </div>
+          <div className="pd-gallery__arrows">
+            <button type="button" aria-label="Scroll gallery left" onClick={() => scrollBy(-1)}>
+              <i className="ph ph-arrow-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" aria-label="Scroll gallery right" onClick={() => scrollBy(1)}>
+              <i className="ph ph-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
-
-        <ul className="pd-gallery__grid">
-          {images.map((img, i) => (
-            <li key={img.image} className={`pd-gallery__item pd-gallery__item--${i + 1}`}>
-              <button type="button" onClick={() => show(i)} aria-label={`Open photo ${i + 1} of ${count}: ${img.alt}`}>
-                <Img src={img.image} alt={img.alt} sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 40vw" />
-                {i === 0 && <span className="pd-gallery__badge">Main image</span>}
-                <span className="pd-gallery__cap" aria-hidden="true">
-                  <span>{title}</span>
-                  <span>
-                    {String(i + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-                  </span>
-                </span>
-                <span className="pd-gallery__zoom" aria-hidden="true">
-                  <i className="ph ph-arrow-up-right"></i>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
       </div>
+
+      <ul ref={track} className="pd-gallery__track" tabIndex={0} aria-label={`${title} photos`}>
+        {images.map((img, i) => (
+          <li key={img.image} className="pd-gallery__slide">
+            <button type="button" onClick={() => show(i)} aria-label={`Enlarge photo: ${img.alt}`}>
+              <Img src={img.image} alt={img.alt} sizes="(max-width: 767px) 80vw, 40vw" />
+              <span className="pd-gallery__zoom" aria-hidden="true">
+                <i className="ph ph-arrow-up-right"></i>
+              </span>
+              {img.credit && <span className="pd-gallery__credit">{img.credit}</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
 
       {open !== null && (
         <div className="pd-lightbox" role="dialog" aria-modal="true" aria-label={`${title} photo viewer`} onClick={close}>
@@ -89,9 +99,6 @@ export default function ProjectGallery({ images, title }: { images: GalleryImage
             <Img src={images[open].image} alt={images[open].alt} sizes="100vw" />
             <figcaption>
               <span>{images[open].alt}</span>
-              <span>
-                {open + 1} / {count}
-              </span>
             </figcaption>
           </figure>
           <button

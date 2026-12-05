@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Img from "@/components/ui/Img";
 import type { GalleryImage } from "@/data/projects";
 
-const pad = (n: number) => String(n).padStart(2, "0");
 
 type Props = {
   slides: GalleryImage[];
@@ -31,11 +30,6 @@ export default function ProjectHero({ slides, title, category, tagline }: Props)
     };
   }, [startTimer]);
 
-  const go = (next: number) => {
-    setIndex((next + count) % count);
-    startTimer();
-  };
-
   return (
     <section className="hero-section" aria-roledescription="carousel" aria-label={`${title} photos`}>
       <div className="hero-slides">
@@ -50,16 +44,6 @@ export default function ProjectHero({ slides, title, category, tagline }: Props)
         <div className="hero-label">{category}</div>
         <h1>{title}</h1>
         <p>{tagline}</p>
-      </div>
-
-      <div className="hero-controls">
-        <button type="button" aria-label="Next photo" onClick={() => go(index + 1)}>
-          {pad(index + 1)}
-        </button>
-        <span></span>
-        <button type="button" aria-label="Previous photo" onClick={() => go(index - 1)}>
-          {pad(((index - 1 + count) % count) + 1)}
-        </button>
       </div>
     </section>
   );

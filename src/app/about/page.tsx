@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <>
-      <PageBanner title="About Us" crumb="About Us" />
+      <PageBanner title="About Us" crumb="About Us" image="/images/project-1.webp" />
       <AboutAccordion />
       <TeamGallery />
     </>

@@ -10,8 +10,28 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "architectural-design",
+    slug: "commercial-design",
     number: "01",
+    title: "Commercial Design",
+    image: "/images/service-commercial.webp",
+    summary:
+      "From offices and retail spaces to hospitality and mixed-use buildings, HF Architects designs commercial environments that work hard for the businesses inside them. We combine clear planning, efficient layouts and a confident architectural identity so that every space supports daily operations, welcomes customers and reflects the brand behind it.",
+    details:
+      "From offices and retail spaces to hospitality and mixed-use buildings, HF Architects designs commercial environments that work hard for the businesses inside them. We begin by understanding how a company operates, who uses the building and how it needs to grow, then shape clear circulation, efficient layouts and a confident architectural identity around those needs. Every commercial project is coordinated with structural, mechanical and electrical engineering and with the relevant authorities in Kuwait, so the result is a building that is practical to run, comfortable to work in and memorable to visit.",
+  },
+  {
+    slug: "residential-design",
+    number: "02",
+    title: "Residential Design",
+    image: "/images/service-residential.webp",
+    summary:
+      "A home should feel personal, comfortable and built for the way a family really lives. HF Architects designs private villas, townhouses and apartments with careful attention to light, privacy, space planning and materials, creating homes that are welcoming today and flexible for the years ahead.",
+    details:
+      "A home should feel personal, comfortable and built for the way a family really lives. HF Architects designs private villas, townhouses and apartments with careful attention to natural light, privacy, space planning and materials. We listen first to your routines, tastes and budget, then develop concepts that balance beauty with everyday practicality, from the shape of the building and its gardens to the smallest interior details. The result is a home that feels welcoming today and stays flexible for the years ahead.",
+  },
+  {
+    slug: "architectural-design",
+    number: "03",
     title: "Architectural Design",
     image: "/images/service-inside1.webp",
     summary:
@@ -21,7 +41,7 @@ export const services: Service[] = [
   },
   {
     slug: "interior-design",
-    number: "02",
+    number: "04",
     title: "Interior Design",
     image: "/images/service-inside2.webp",
     summary:
@@ -29,15 +49,15 @@ export const services: Service[] = [
   },
   {
     slug: "graphic-design",
-    number: "03",
+    number: "05",
     title: "Graphic Design",
-    image: "/images/service-inside3.webp",
+    image: "/images/service-graphics.webp",
     summary:
       "A brand today is all about customers’ feelings. We at HF Architects thrive to deliver branding feeling with our conceptual designs that reflect the vision we have for all the brands we work with. At HF Architects we develop brands and branding along with design services that support the mission of building a solid communication systems between any business we work with and their customers.",
   },
   {
     slug: "landscape-design",
-    number: "04",
+    number: "06",
     title: "Landscape Design",
     image: "/images/service-inside4.webp",
     summary:
@@ -45,7 +65,7 @@ export const services: Service[] = [
   },
   {
     slug: "home-styling",
-    number: "05",
+    number: "07",
     title: "Home Styling",
     image: "/images/service-inside5.webp",
     summary:
@@ -53,14 +73,27 @@ export const services: Service[] = [
   },
 ];
 
-const processText =
-  "Every project is unique. The first point for us is always to study the context, environment, brand and mission and wishes of the customer: analysis and compilation of a variety of source data.";
-
 export const workProcess = [
-  { number: "01", title: "Research", text: processText },
-  { number: "02", title: "Idea Generate", text: processText },
-  { number: "03", title: "Define Concept", text: processText },
-  { number: "04", title: "Main Design", text: processText },
+  {
+    number: "01",
+    title: "Research",
+    text: "Every project is unique. We start by studying the site, the surroundings, the brand and the client's wishes, and by collecting the data, regulations and references the design will rely on.",
+  },
+  {
+    number: "02",
+    title: "Idea Generate",
+    text: "We turn that research into a range of ideas, using sketches, massing studies and mood references, so the client can react to real options early.",
+  },
+  {
+    number: "03",
+    title: "Define Concept",
+    text: "One idea is chosen and developed into a clear concept: the layout, the materials, the look and the budget are agreed before detailed drawing begins.",
+  },
+  {
+    number: "04",
+    title: "Main Design",
+    text: "The concept is detailed into full drawings and visuals, coordinated with engineers and consultants and prepared for permits and construction.",
+  },
 ];
 
 export const permitGroups = [
@@ -82,7 +115,7 @@ export const permitGroups = [
       "Request to relocate cable and electricity meter",
       "Request for temporary electricity connection / renewal / disconnection",
       "Request for electricity disconnection",
-      "Preparation and approval of electrical plans for connection / power supply upgrade",
+      "Preparation and approval of electrical drawings for connection / power supply upgrade",
     ],
   },
   {

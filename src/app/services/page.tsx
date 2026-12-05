@@ -10,9 +10,9 @@ import { absoluteUrl, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
-    "Architectural, interior, graphic and landscape design, home styling and engineering permit services across Kuwait and the GCC.",
+    "Commercial, residential, architectural, interior, graphic and landscape design, home styling and engineering permit services across Kuwait and the GCC.",
   path: "/services",
-  image: "/images/service-inside1.webp",
+  image: "/images/service-commercial.webp",
 });
 
 export default function ServicesPage() {
@@ -31,7 +31,7 @@ export default function ServicesPage() {
           })),
         }}
       />
-      <PageBanner title="Services" crumb="Our Services" />
+      <PageBanner title="Services" crumb="Our Services" image="/images/banner-services.webp" />
       <ProcessList />
       <PermitServices />
     </>

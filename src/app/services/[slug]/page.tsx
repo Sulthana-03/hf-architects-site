@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageBanner from "@/components/layout/PageBanner";
+import CategoryDetail from "@/components/sections/CategoryDetail";
 import WorkProcess from "@/components/sections/WorkProcess";
 import { ButtonLink } from "@/components/ui/Button";
 import JsonLd from "@/components/seo/JsonLd";
 import Img from "@/components/ui/Img";
+import { categories } from "@/data/categories";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
@@ -32,6 +34,7 @@ export default async function ServiceDetailsPage({ params }: { params: Params })
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
   if (!service) notFound();
+  const category = categories[service.slug];
 
   return (
     <>
@@ -47,9 +50,13 @@ export default async function ServiceDetailsPage({ params }: { params: Params })
           provider: { "@id": `${site.url}/#organization` },
         }}
       />
-      <PageBanner title={service.title} crumbs={[{ label: "Services", href: "/services" }, { label: service.title }]} />
+      <PageBanner
+        title={service.title}
+        crumbs={[{ label: "Services", href: "/services" }, { label: service.title }]}
+        image={category?.banner}
+      />
 
-      <section className="service-details pt-100 pb-140 template-bg scale-wrapper">
+      <section className={`service-details pt-100 template-bg scale-wrapper ${category ? "pb-100 service-details--cat" : "pb-140"}`}>
         <div className="container">
           <div className="row align-items-center gutter-40">
             <div className="col-12 col-md-7 col-xl-8">
@@ -71,21 +78,27 @@ export default async function ServiceDetailsPage({ params }: { params: Params })
           </div>
         </div>
 
-        <div className="service-details__poster pt-100 pb-100">
-          <Img src="/images/bg-one.webp" alt="" className="flip-img" />
-        </div>
-
-        <div className="container">
-          <div className="row">
-            <div className="col-12">
-              <div className="work-process__intro mb-40">
-                <h2 className="title-animation fw-5 title-lg-sm">Work Process</h2>
-              </div>
-              <WorkProcess />
+        {!category && (
+          <>
+            <div className="service-details__poster pt-100 pb-100">
+              <Img src="/images/bg-one.webp" alt="" className="flip-img" />
             </div>
-          </div>
-        </div>
+
+            <div className="container">
+              <div className="row">
+                <div className="col-12">
+                  <div className="work-process__intro mb-40">
+                    <h2 className="title-animation fw-5 title-lg-sm">Work Process</h2>
+                  </div>
+                  <WorkProcess />
+                </div>
+              </div>
+            </div>
+          </>
+        )}
       </section>
+
+      {category && <CategoryDetail content={category} />}
     </>
   );
 }

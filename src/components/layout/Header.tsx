@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { headerSocial, mobileSocial, navLinks } from "@/data/site";
-import { ButtonLink } from "@/components/ui/Button";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -129,9 +128,6 @@ export default function Header() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="mobile-menu__cta d-block d-md-none nav-fade" onClick={close}>
-            <ButtonLink href="/contact">Contact Us</ButtonLink>
           </div>
           <div className="mobile-menu__social social nav-fade">
             <ul className="social">

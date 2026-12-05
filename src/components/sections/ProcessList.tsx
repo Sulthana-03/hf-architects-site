@@ -1,5 +1,4 @@
 import Img from "@/components/ui/Img";
-import { ButtonLink } from "@/components/ui/Button";
 import { services } from "@/data/services";
 
 /** Alternating image / text rows listing every service. */
@@ -14,14 +13,8 @@ export default function ProcessList() {
             </div>
 
             <div className="process-content">
-              <div className="process-number">{service.number}</div>
               <h3>{service.title}</h3>
               <p>{service.summary}</p>
-              <div className="process__cta">
-                <ButtonLink href={`/services/${service.slug}`} label={`More details about ${service.title}`}>
-                  More Details
-                </ButtonLink>
-              </div>
             </div>
           </div>
         ))}

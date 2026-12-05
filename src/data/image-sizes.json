@@ -1,19 +1,23 @@
 {
-  "/images/about-banner-bg.webp": [
-    1600,
-    792
+  "/images/about-approach.webp": [
+    1000,
+    1150
+  ],
+  "/images/about-expertise.webp": [
+    1000,
+    1150
+  ],
+  "/images/about-philosophy.webp": [
+    1000,
+    1150
+  ],
+  "/images/about-story.webp": [
+    1000,
+    1150
   ],
   "/images/about-thumb.webp": [
     801,
     955
-  ],
-  "/images/about1.webp": [
-    990,
-    669
-  ],
-  "/images/about2.webp": [
-    450,
-    222
   ],
   "/images/aboutnew1.webp": [
     816,
@@ -23,29 +27,21 @@
     539,
     552
   ],
-  "/images/arrow-3.webp": [
-    61,
-    61
+  "/images/banner-commercial.webp": [
+    1920,
+    960
   ],
-  "/images/arrow-4.webp": [
-    16,
-    16
+  "/images/banner-graphics.webp": [
+    1920,
+    960
   ],
-  "/images/arrow-down.webp": [
-    84,
-    90
+  "/images/banner-residential.webp": [
+    1920,
+    960
   ],
-  "/images/arrow-lg.webp": [
-    88,
-    94
-  ],
-  "/images/arrow-two.webp": [
-    41,
-    41
-  ],
-  "/images/arrow.webp": [
-    33,
-    35
+  "/images/banner-services.webp": [
+    1920,
+    960
   ],
   "/images/bg-one.webp": [
     1600,
@@ -59,6 +55,58 @@
     1600,
     793
   ],
+  "/images/cat-com-dining.webp": [
+    900,
+    675
+  ],
+  "/images/cat-com-retail.webp": [
+    900,
+    675
+  ],
+  "/images/cat-com-workplaces.webp": [
+    900,
+    675
+  ],
+  "/images/cat-gfx-elevation.webp": [
+    900,
+    675
+  ],
+  "/images/cat-gfx-facade.webp": [
+    900,
+    675
+  ],
+  "/images/cat-gfx-models.webp": [
+    900,
+    675
+  ],
+  "/images/cat-res-apartments.webp": [
+    900,
+    675
+  ],
+  "/images/cat-res-kitchen.webp": [
+    900,
+    675
+  ],
+  "/images/cat-res-living.webp": [
+    900,
+    675
+  ],
+  "/images/concert-hall-1.webp": [
+    1600,
+    1200
+  ],
+  "/images/concert-hall-carnegie.webp": [
+    1600,
+    1200
+  ],
+  "/images/concert-hall-foyer.webp": [
+    1600,
+    1200
+  ],
+  "/images/concert-hall-interior.webp": [
+    1600,
+    1200
+  ],
   "/images/contacts.webp": [
     1920,
     1280
@@ -67,33 +115,81 @@
     16,
     16
   ],
-  "/images/favicon2.png": [
-    159,
-    159
+  "/images/hero-city-massing-model.webp": [
+    1920,
+    1000
   ],
-  "/images/fluid.webp": [
-    640,
-    427
+  "/images/hero-concert-hall.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero-elevation-studies.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero-facade-pattern-design.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero-modern-hotel.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero-modern-livingroom-new-york.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero-national-library.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero-residential-care-project.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero-townhouse-design.webp": [
+    1920,
+    1000
+  ],
+  "/images/library-atrium.webp": [
+    1400,
+    1050
+  ],
+  "/images/living-bedroom.webp": [
+    1600,
+    1067
+  ],
+  "/images/living-dining.webp": [
+    1600,
+    1067
+  ],
+  "/images/living-kitchen.webp": [
+    1600,
+    1067
+  ],
+  "/images/living-study.webp": [
+    1600,
+    1067
   ],
   "/images/map1.webp": [
     176,
     150
   ],
-  "/images/partners/four.webp": [
-    224,
-    42
-  ],
   "/images/partners/one.webp": [
     190,
     50
   ],
-  "/images/partners/six.webp": [
-    223,
-    50
+  "/images/permit-electricity.webp": [
+    782,
+    149
   ],
-  "/images/permit.webp": [
-    1187,
-    1325
+  "/images/permit-firefighting.webp": [
+    782,
+    148
+  ],
+  "/images/permit-municipality.webp": [
+    779,
+    147
   ],
   "/images/project-1.webp": [
     1600,
@@ -108,18 +204,6 @@
     781
   ],
   "/images/projectnew1.webp": [
-    775,
-    889
-  ],
-  "/images/projectnew2.webp": [
-    775,
-    889
-  ],
-  "/images/projectnew3.webp": [
-    775,
-    889
-  ],
-  "/images/projectnew4.webp": [
     775,
     889
   ],
@@ -139,15 +223,27 @@
     775,
     889
   ],
+  "/images/service-commercial-tile.webp": [
+    1000,
+    1300
+  ],
+  "/images/service-commercial.webp": [
+    1200,
+    900
+  ],
+  "/images/service-graphics-tile.webp": [
+    1000,
+    1300
+  ],
+  "/images/service-graphics.webp": [
+    1200,
+    900
+  ],
   "/images/service-inside1.webp": [
     990,
     749
   ],
   "/images/service-inside2.webp": [
-    990,
-    749
-  ],
-  "/images/service-inside3.webp": [
     990,
     749
   ],
@@ -159,13 +255,13 @@
     990,
     749
   ],
-  "/images/service-three/service1.webp": [
-    1070,
-    1170
+  "/images/service-residential-tile.webp": [
+    1000,
+    1300
   ],
-  "/images/service-three/service2.webp": [
-    1070,
-    1170
+  "/images/service-residential.webp": [
+    1200,
+    900
   ],
   "/images/service-three/service3.webp": [
     1070,

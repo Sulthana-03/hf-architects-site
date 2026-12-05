@@ -4,7 +4,7 @@ import { projectName, type Project } from "@/data/projects";
 
 /** Overview text on one side, a framed photo of the project on the other. */
 export default function ProjectOverview({ project }: { project: Project }) {
-  const photo = project.gallery[3] ?? project.gallery[0];
+  const photo = project.gallery[1] ?? project.gallery[0];
 
   return (
     <section className="pd-section pd-overview" aria-labelledby="pd-overview-title">

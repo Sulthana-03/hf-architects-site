@@ -8,7 +8,7 @@ import { absoluteUrl, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description:
-    "Explore selected architecture and interior design projects by HF Architects: residences, hospitality, cultural and civic buildings, and refined living spaces.",
+    "Explore HF Architects projects in three categories: commercial buildings, residential design and architectural graphics, each with its own project pages.",
   path: "/projects",
   image: "/images/projectnew1.webp",
 });
@@ -29,16 +29,16 @@ export default function ProjectsPage() {
           })),
         }}
       />
-      <PageBanner title="Projects" crumb="Projects" />
+      <PageBanner title="Projects" crumb="Projects" image="/images/project-2.webp" />
 
       <section className="pd-intro">
         <div className="pd-container pd-intro__inner fade-up">
-          <span className="pd-eyebrow">Selected Work</span>
-          <h2 className="pd-heading">Spaces designed to inspire and endure</h2>
+          <span className="pd-eyebrow">Our Projects</span>
+          <h2 className="pd-heading">Commercial, residential and graphics work</h2>
           <p className="pd-text">
-            From private residences and boutique hotels to cultural landmarks and carefully styled interiors, every
-            project below began with a client&apos;s vision and was shaped by thoughtful planning, honest materials and
-            close attention to detail. Select a project to see its story, key features and gallery.
+            Our work falls into three areas: commercial buildings that serve businesses and the public, residential
+            design for homes and living spaces, and architectural graphics that explain and brand a design. Choose a
+            category below, then open any project to see its story, key features and gallery.
           </p>
         </div>
       </section>

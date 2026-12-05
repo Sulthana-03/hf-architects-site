@@ -205,78 +205,6 @@ p {
 }
 
 
-@font-face {
-  font-family: "Elicyon";
-  src: url("/fonts/Elicyon-Regular.woff2") format("woff2"), url("/fonts/Elicyon-Regular.woff") format("woff");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Maison Neue";
-  src: url("/fonts/MaisonNeue-Light.woff2") format("woff2"), url("/fonts/MaisonNeue-Light.woff") format("woff");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Maison Neue";
-  src: url("/fonts/MaisonNeue-Book.woff2") format("woff2"), url("/fonts/MaisonNeue-Book.woff") format("woff");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Maison Neue";
-  src: url("/fonts/MaisonNeue-Medium.woff2") format("woff2"), url("/fonts/MaisonNeue-Medium.woff") format("woff");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Maison Neue";
-  src: url("/fonts/MaisonNeue-Demi.woff2") format("woff2"), url("/fonts/MaisonNeue-Demi.woff") format("woff");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Maison Neue";
-  src: url("/fonts/MaisonNeue-Bold.woff2") format("woff2"), url("/fonts/MaisonNeue-Bold.woff") format("woff");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Maison Neue";
-  src: url("/fonts/MaisonNeue-LightItalic.woff2") format("woff2"), url("/fonts/MaisonNeue-LightItalic.woff") format("woff");
-  font-weight: 300;
-  font-style: italic;
-}
-@font-face {
-  font-family: "Maison Neue";
-  src: url("/fonts/MaisonNeue-BookItalic.woff2") format("woff2"), url("/fonts/MaisonNeue-BookItalic.woff") format("woff");
-  font-weight: normal;
-  font-style: italic;
-}
-@font-face {
-  font-family: "Maison Neue";
-  src: url("/fonts/MaisonNeue-MediumItalic.woff2") format("woff2"), url("/fonts/MaisonNeue-MediumItalic.woff") format("woff");
-  font-weight: normal;
-  font-style: italic;
-}
-@font-face {
-  font-family: "Maison Neue";
-  src: url("/fonts/MaisonNeue-DemiItalic.woff2") format("woff2"), url("/fonts/MaisonNeue-DemiItalic.woff") format("woff");
-  font-weight: 600;
-  font-style: italic;
-}
-@font-face {
-  font-family: "Maison Neue";
-  src: url("/fonts/MaisonNeue-BoldItalic.woff2") format("woff2"), url("/fonts/MaisonNeue-BoldItalic.woff") format("woff");
-  font-weight: 700;
-  font-style: italic;
-}
 p,
 th,
 td,
@@ -4572,7 +4500,7 @@ span {
   inset: 0px;
   width: 100%;
   height: 100%;
-  background-color: rgba(9, 4, 2, 0.5647058824);
+  background: linear-gradient(to bottom, rgba(9, 4, 2, 0.6) 0%, rgba(9, 4, 2, 0.35) 13%, rgba(9, 4, 2, 0.04) 36%, rgba(9, 4, 2, 0.08) 65%, rgba(9, 4, 2, 0.14) 100%);
   z-index: 1;
 }
 .service-banner-bg img {
@@ -11886,21 +11814,26 @@ span {
   height: 100%;
 }
 
-.contact-form__content-intro h2 {
+.contact-form__content-intro h2,
+
+.contact-form__content-intro h1 {
   max-width: 170px;
 }
 @media only screen and (min-width: 425px) {
-  .contact-form__content-intro h2 {
+  .contact-form__content-intro h2,
+  .contact-form__content-intro h1 {
     max-width: 100%;
   }
 }
 @media only screen and (min-width: 992px) {
-  .contact-form__content-intro h2 {
+  .contact-form__content-intro h2,
+  .contact-form__content-intro h1 {
     max-width: 280px;
   }
 }
 @media only screen and (min-width: 1200px) {
-  .contact-form__content-intro h2 {
+  .contact-form__content-intro h2,
+  .contact-form__content-intro h1 {
     max-width: 100%;
   }
 }
@@ -11987,11 +11920,11 @@ span {
 .contact-form__main .btn-animated-text {
   border-radius: 6px;
   font-size: 16px;
-  background-color: #090402;
-  border-color: #090402;
+  background-color: #91c5ec;
+  border-color: #91c5ec;
 }
 .contact-form__main .btn-animated-text span {
-  color: var(--white);
+  color: #0c0a09;
   letter-spacing: 2px;
   font-weight: 600;
 }
@@ -13554,7 +13487,7 @@ padding-left: 35px;
     object-fit: cover;
     object-position: center;
     filter: grayscale(100%);
-    transition: transform 0.8s ease, filter 0.5s ease;
+    transition: filter 0.5s ease;
 }
 
 .team-card.active img,
@@ -13562,9 +13495,7 @@ padding-left: 35px;
     filter: grayscale(0%);
 }
 
-.team-card:hover img {
-    transform: scale(1.04);
-}
+
 
 /* Image overlay */
 
@@ -14335,7 +14266,8 @@ padding-left: 35px;
 .contact-form__content{
 	padding-right: 30px;
 }
-.contact-form__content-intro h2 {
+.contact-form__content-intro h2,
+.contact-form__content-intro h1 {
         max-width: 100%;
         font-size: 50px;
         line-height: 60px;
@@ -14423,7 +14355,8 @@ padding-left: 35px;
 	.process-container {
     max-width: 99%;
 	}
-	.contact-form__content-intro h2 {
+	.contact-form__content-intro h2,
+	.contact-form__content-intro h1 {
     font-size: 30px;
 	}
     .project-grid {
@@ -14747,3 +14680,16 @@ padding-left: 35px;
     }
 }
 
+
+/* Team gallery: fixed height on wide screens so the row doesn't jump while a card is widening */
+@media (min-width: 768px) {
+    .team-gallery {
+        height: auto;
+        aspect-ratio: 2.15 / 1;
+    }
+
+    .team-card img {
+        position: absolute;
+        inset: 0;
+    }
+}

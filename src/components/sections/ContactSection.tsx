@@ -19,13 +19,13 @@ export default function ContactSection() {
 
   return (
     <section className="contact-form" id="customerSupport">
-      <div className="contact-form__inner pt-140 pb-100">
+      <div className="contact-form__inner contact-form__inner--page pb-100">
         <div className="container">
           <div className="row gutter-40 align-items-end">
             <div className="col-12 col-lg-6">
               <div className="contact-form__content">
                 <div className="contact-form__content-intro fade-up">
-                  <h2 className="title-animation fw-5 title-md txt-light-fix">Have Any Questions? Simply Reach Us.</h2>
+                  <h1 className="title-animation fw-5 title-md txt-light-fix">Have Any Questions? Simply Reach Us.</h1>
                   <p className="text-lg txt-light-fix title-animation">
                     Whether you have questions, want to schedule a tour, or need assistance with a listing, our team is
                     ready to assist

@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
-import CtaSection from "@/components/sections/CtaSection";
 import ProjectGallery from "@/components/sections/ProjectGallery";
 import ProjectHero from "@/components/sections/ProjectHero";
-import ProjectFeatures from "@/components/sections/ProjectFeatures";
 import ProjectOverview from "@/components/sections/ProjectOverview";
 import ProjectPager from "@/components/sections/ProjectPager";
 import ProjectStats from "@/components/sections/ProjectStats";
-import ProjectStory from "@/components/sections/ProjectStory";
 import { site } from "@/data/site";
 import {
   getAdjacent,
@@ -78,14 +75,11 @@ export default async function ProjectDetailsPage({ params }: { params: Params })
         }}
       />
 
-      <ProjectHero slides={project.gallery.slice(0, 3)} title={name} category={project.category} tagline={projectLocation(project)} />
+      <ProjectHero slides={[{ image: project.hero, alt: project.alt }]} title={name} category={project.category} tagline={projectLocation(project)} />
       <ProjectStats project={project} />
       <ProjectOverview project={project} />
       <ProjectGallery images={project.gallery} title={name} />
-      <ProjectStory project={project} />
-      <ProjectFeatures project={project} />
       <ProjectPager prev={prev} next={next} />
-      <CtaSection />
     </>
   );
 }
