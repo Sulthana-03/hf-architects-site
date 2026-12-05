@@ -1,0 +1,22 @@
+{
+  "hosting": {
+    "public": "out",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+      { "source": "/index.html", "destination": "/", "type": 301 },
+      { "source": "/about.html", "destination": "/about", "type": 301 },
+      { "source": "/services.html", "destination": "/services", "type": 301 },
+      { "source": "/service-details.html", "destination": "/services/architectural-design", "type": 301 },
+      { "source": "/project.html", "destination": "/projects", "type": 301 },
+      { "source": "/project-details.html", "destination": "/projects/residential-care-project", "type": 301 },
+      { "source": "/contact.html", "destination": "/contact", "type": 301 }
+    ],
+    "headers": [
+      { "source": "/_next/static/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+      { "source": "/images/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] },
+      { "source": "/fonts/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import Lenis from "lenis";
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
+const FADE_FROM: Record<string, gsap.TweenVars> = {
+  "fade-up": { y: 30 },
+  "fade-down": { y: -30 },
+  "fade-left": { x: 30 },
+  "fade-right": { x: -30 },
+};
+
+/**
+ * Smooth scrolling (Lenis) + the scroll-reveal animations of the original
+ * template, driven by the same class names (.fade-up, .scale-up, .title-animation …).
+ * Mounted once in the root layout, re-runs the reveals on every route change.
+ */
+export default function PageEffects() {
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+  const firstRender = useRef(true);
+
+  // Every page change starts at the top (Lenis keeps its own scroll position, so
+  // Next's default scroll-to-top is not enough). Skipped on the very first load so
+  // the browser can still restore position after a refresh.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
+  // Smooth scroll — created once.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const lenis = new Lenis();
+    lenisRef.current = lenis;
+    lenis.on("scroll", ScrollTrigger.update);
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  // Scroll reveals — re-created per page.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let cancelled = false;
+    const ctx = gsap.context(() => {
+      // fade-up / fade-down / fade-left / fade-right
+      Object.entries(FADE_FROM).forEach(([className, from]) => {
+        gsap.utils.toArray<HTMLElement>(`.${className}`).forEach((el) => {
+          const delay = parseFloat(el.dataset.delay ?? "") / 1000 || 0;
+          gsap.from(el, {
+            scrollTrigger: { trigger: el, start: "top 90%", once: true },
+            opacity: 0,
+            duration: 0.6,
+            ease: "power2.out",
+            delay,
+            ...from,
+          });
+        });
+      });
+
+      // scale-up inside .scale-wrapper (desktop / tablet only, as in the template)
+      if (window.innerWidth > 576) {
+        gsap.utils.toArray<HTMLElement>(".scale-wrapper .scale-up").forEach((el) => {
+          gsap.from(el, {
+            scrollTrigger: { trigger: el, start: "top 100%", once: true },
+            opacity: 0,
+            y: 100,
+            scale: 0.8,
+            duration: 1,
+          });
+        });
+      }
+
+      // split-text headline reveal
+      document.fonts.ready.then(() => {
+        if (cancelled) return;
+        ctx.add(() => {
+          gsap.utils.toArray<HTMLElement>(".title-animation").forEach((el) => {
+            const split = new SplitText(el, {
+              type: "lines, chars",
+              linesClass: "split-parent",
+              charsClass: "split-child",
+            });
+            const tl = gsap.timeline({
+              scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none none" },
+            });
+            tl.from(split.lines, { duration: 0.8, yPercent: 100, stagger: 0.1 });
+            tl.from(split.chars, { duration: 0.8, y: 100, autoAlpha: 0, stagger: 0 }, "-=0.8");
+          });
+          ScrollTrigger.refresh();
+        });
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      ctx.revert();
+    };
+  }, [pathname]);
+
+  return null;
+}

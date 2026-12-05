@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Responsive overrides — loaded after main.css.
+   Breakpoints follow Bootstrap: 575 / 767 / 991 / 1199 / 1399.
+   ========================================================================== */
+
+/* ---------- global safety net ---------- */
+html,
+body {
+  overflow-x: clip;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+/* Preloader fade-out (the template only hid it abruptly) */
+.preloader {
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.preloader.preloader-loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+/* the logo should never be wider than a small phone */
+.preloader-logo {
+  width: min(220px, 55vw);
+}
+
+/* Fluid text that main.css leaves at desktop size on phones */
+.contact-form__content-intro h2,
+.contact-form__content-intro p {
+  line-height: 1.25;
+}
+
+/* ---------- hero (home) ---------- */
+.hero-three {
+  height: 100vh; /* fallback */
+  height: 100svh;
+  min-height: 560px;
+}
+
+/* subtle Ken-Burns zoom on the active background */
+.hero-three .hero-three-bg .active-bg {
+  animation: heroZoom 6s ease-out forwards;
+}
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* ---------- tablets & below (≤ 991px) ---------- */
+@media (max-width: 991px) {
+  .section-top h2 {
+    font-size: clamp(22px, 4vw, 32px);
+  }
+}
+
+/* ---------- large phones (≤ 767px) ---------- */
+@media (max-width: 767px) {
+  .hero-three .hero-three__content {
+    padding-inline: 48px; /* keep the text clear of the prev / next arrows */
+  }
+  .hero-three .title-lg {
+    font-size: clamp(28px, 8vw, 40px);
+    line-height: 1.15;
+  }
+  .hero-three p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .service-banner__intro h1,
+  .service-banner__intro h2 {
+    font-size: clamp(26px, 8vw, 40px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-form__inner {
+    padding-top: 100px !important;
+    padding-bottom: 60px !important;
+  }
+  .contact-form__content-intro h2 {
+    font-size: clamp(26px, 7vw, 34px);
+  }
+  .contact-form__main {
+    padding: 24px 18px;
+  }
+
+  .news__thumb {
+    min-height: 220px;
+  }
+}
+
+/* ---------- small phones (≤ 575px) ---------- */
+@media (max-width: 575px) {
+  /* logo + burger only — the social links live in the off-canvas menu */
+  .header-three .header-social {
+    display: none;
+  }
+  .navbar-logo img {
+    max-width: 150px;
+    height: auto;
+  }
+
+  .section-top {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .section-top h2 {
+    font-size: 22px;
+  }
+
+  .cta-section .cta-content h2 {
+    font-size: clamp(26px, 8vw, 34px);
+    line-height: 1.2;
+  }
+
+  .footer-three .row > [class*="col-"] {
+    text-align: center;
+  }
+}
+
+/* ---------- very large screens (≥ 1920px) ---------- */
+@media (min-width: 1920px) {
+  .container-lg,
+  .container {
+    max-width: 1600px;
+  }
+}
+
+/* Never split words with automatic hyphens anywhere on the site
+   (words that genuinely contain a hyphen are unaffected). */
+html,
+body,
+p,
+li,
+dd,
+h1, h2, h3, h4, h5, h6 {
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
