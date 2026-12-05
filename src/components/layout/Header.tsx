@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { scrollControl } from "@/lib/scroll-lock";
 import { headerSocial, mobileSocial, navLinks } from "@/data/site";
 
 function isActive(pathname: string, href: string) {
@@ -36,10 +37,9 @@ export default function Header() {
 
   // Stop the page scrolling behind the open menu.
   useEffect(() => {
-    document.documentElement.style.overflow = menuOpen ? "hidden" : "";
-    return () => {
-      document.documentElement.style.overflow = "";
-    };
+    if (menuOpen) scrollControl.lock();
+    else scrollControl.unlock();
+    return () => scrollControl.unlock();
   }, [menuOpen]);
 
   const close = () => setMenuOpen(false);
@@ -55,7 +55,7 @@ export default function Header() {
                   <div className="navbar-logo">
                     <Link href="/" aria-label="HF Architects home">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/images/HF-logo-white.svg" alt="HF Architects" />
+                      <img src="/images/brand/HF-logo-white.svg" alt="HF Architects" />
                     </Link>
                   </div>
                   <div className="navbar__menu-wrapper">
@@ -101,13 +101,13 @@ export default function Header() {
       </header>
 
       {/* mobile / tablet off-canvas menu */}
-      <div className={`mobile-menu d-block d-xxl-none${menuOpen ? " show-menu" : ""}`} data-lenis-prevent>
+      <div className={`mobile-menu d-block d-xl-none${menuOpen ? " show-menu" : ""}`} data-lenis-prevent>
         <nav className={`mobile-menu__wrapper${menuOpen ? "" : " nav-fade-active"}`}>
           <div className="mobile-menu__header nav-fade">
             <div className="logo">
               <Link href="/" aria-label="home page" title="logo" onClick={close}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/HF-logo.svg" alt="HF Architects" className="logo-ch" />
+                <img src="/images/brand/HF-logo.svg" alt="HF Architects" className="logo-ch" />
               </Link>
             </div>
             <button type="button" aria-label="close mobile menu" className="close-mobile-menu" onClick={close}>

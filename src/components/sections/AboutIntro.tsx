@@ -7,7 +7,7 @@ export default function AboutIntro() {
       <div className="about-container">
         <div className="about-grid scale-wrapper">
           <div className="about-founder-image scale-up">
-            <Img src="/images/aboutnew2.webp" alt="Founder" sizes="(max-width: 768px) 100vw, 40vw" />
+            <Img src="/images/about/aboutnew2.webp" alt="Founder" sizes="(max-width: 768px) 100vw, 40vw" />
           </div>
 
           <div className="about-philosophy scale-up">

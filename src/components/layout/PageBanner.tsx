@@ -22,7 +22,7 @@ export default function PageBanner({
   crumbs?: Crumb[];
   image?: string;
 }) {
-  const image = imageProp ?? "/images/bg-three.webp";
+  const image = imageProp ?? "/images/hero/bg-three.webp";
   const trail: Crumb[] = [{ label: "Home", href: "/" }, ...(crumbs ?? [{ label: crumb ?? title }])];
 
   return (

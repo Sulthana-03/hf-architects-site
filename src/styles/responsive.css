@@ -197,3 +197,25 @@ h1, h2, h3, h4, h5, h6 {
     --bs-gutter-y: 12px;
   }
 }
+
+/* Justified copy only from 768px up; narrow screens stay left-aligned to avoid rivers of white space. */
+@media (max-width: 767px) {
+.ab-copy p,
+.about-content p,
+.about-philosophy p,
+.about-three__content p,
+.cat-card__body p,
+.cat-step p,
+.pd-features__item p,
+.pd-text,
+.process-content p,
+.service-content p,
+.service-details__content p,
+.text-justify,
+.work-process__inner-content p,
+.work-two__text-single p:nth-of-type(2) {
+  text-align: left;
+  text-justify: auto;
+  hyphens: none;
+}
+}

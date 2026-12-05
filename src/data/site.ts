@@ -2,7 +2,7 @@ export const site = {
   name: "HF Architects",
   /** Public origin. Set NEXT_PUBLIC_SITE_URL when you move to a custom domain. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://hf-architects-site.web.app").replace(/\/$/, ""),
-  ogImage: "/images/bg-three.webp",
+  ogImage: "/images/hero/bg-three.webp",
   locale: "en_US",
   addressParts: {
     street: "Fahed AlSalem St., Panasonic Tower, 4th Floor",

@@ -14,7 +14,7 @@ export default function Footer() {
               <div className="footer__logo lh-0">
                 <Link href="/" aria-label="HF Architects home">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/images/HF-logo-white.svg" alt="HF Architects" className="logo-ch" />
+                  <img src="/images/brand/HF-logo-white.svg" alt="HF Architects" className="logo-ch" />
                 </Link>
               </div>
             </div>
@@ -25,7 +25,7 @@ export default function Footer() {
                 <li>
                   <a href={`mailto:${site.email}`} className="text-xl">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/images/mail.svg" alt="" /> {site.email}
+                    <img src="/images/icons/mail.svg" alt="" /> {site.email}
                   </a>
                 </li>
               </ul>
@@ -37,7 +37,7 @@ export default function Footer() {
                 <li>
                   <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="text-xl">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/images/phone.svg" alt="" /> {site.phone}
+                    <img src="/images/icons/phone.svg" alt="" /> {site.phone}
                   </a>
                 </li>
               </ul>
@@ -54,7 +54,7 @@ export default function Footer() {
                     className="text-xl"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/images/location.svg" alt="" /> {site.address}
+                    <img src="/images/icons/location.svg" alt="" /> {site.address}
                   </a>
                 </li>
               </ul>

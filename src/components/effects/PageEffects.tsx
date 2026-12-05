@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
+import { scrollControl } from "@/lib/scroll-lock";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -44,6 +45,7 @@ export default function PageEffects() {
 
     const lenis = new Lenis();
     lenisRef.current = lenis;
+    scrollControl.register(lenis);
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -53,6 +55,7 @@ export default function PageEffects() {
       gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;
+      scrollControl.register(null);
     };
   }, []);
 
@@ -94,18 +97,27 @@ export default function PageEffects() {
       document.fonts.ready.then(() => {
         if (cancelled) return;
         ctx.add(() => {
-          gsap.utils.toArray<HTMLElement>(".title-animation").forEach((el) => {
-            const split = new SplitText(el, {
-              type: "lines, chars",
-              linesClass: "split-parent",
-              charsClass: "split-child",
+          // Headings only: splitting body paragraphs into lines/chars can clip long text.
+          gsap
+            .utils.toArray<HTMLElement>(".title-animation")
+            .filter((el) => el.tagName !== "P")
+            .forEach((el) => {
+              // autoSplit re-splits (and re-creates the animation) whenever the width or fonts change.
+              SplitText.create(el, {
+                type: "lines, chars",
+                linesClass: "split-parent",
+                charsClass: "split-child",
+                autoSplit: true,
+                onSplit(self) {
+                  const tl = gsap.timeline({
+                    scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none none" },
+                  });
+                  tl.from(self.lines, { duration: 0.8, yPercent: 100, stagger: 0.1 });
+                  tl.from(self.chars, { duration: 0.8, y: 100, autoAlpha: 0, stagger: 0 }, "-=0.8");
+                  return tl;
+                },
+              });
             });
-            const tl = gsap.timeline({
-              scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none none" },
-            });
-            tl.from(split.lines, { duration: 0.8, yPercent: 100, stagger: 0.1 });
-            tl.from(split.chars, { duration: 0.8, y: 100, autoAlpha: 0, stagger: 0 }, "-=0.8");
-          });
           ScrollTrigger.refresh();
         });
       });

@@ -1,289 +1,289 @@
 {
-  "/images/about-approach.webp": [
+  "/images/about/about-approach.webp": [
     1000,
     1150
   ],
-  "/images/about-expertise.webp": [
+  "/images/about/about-expertise.webp": [
     1000,
     1150
   ],
-  "/images/about-philosophy.webp": [
+  "/images/about/about-philosophy.webp": [
     1000,
     1150
   ],
-  "/images/about-story.webp": [
+  "/images/about/about-story.webp": [
     1000,
     1150
   ],
-  "/images/about-thumb.webp": [
+  "/images/about/about-thumb.webp": [
     801,
     955
   ],
-  "/images/aboutnew1.webp": [
+  "/images/about/aboutnew1.webp": [
     816,
     585
   ],
-  "/images/aboutnew2.webp": [
+  "/images/about/aboutnew2.webp": [
     539,
     552
   ],
-  "/images/banner-commercial.webp": [
-    1920,
-    960
-  ],
-  "/images/banner-graphics.webp": [
-    1920,
-    960
-  ],
-  "/images/banner-residential.webp": [
-    1920,
-    960
-  ],
-  "/images/banner-services.webp": [
-    1920,
-    960
-  ],
-  "/images/bg-one.webp": [
-    1600,
-    793
-  ],
-  "/images/bg-three.webp": [
-    1600,
-    793
-  ],
-  "/images/bg-two.webp": [
-    1600,
-    793
-  ],
-  "/images/cat-com-dining.webp": [
-    900,
-    675
-  ],
-  "/images/cat-com-retail.webp": [
-    900,
-    675
-  ],
-  "/images/cat-com-workplaces.webp": [
-    900,
-    675
-  ],
-  "/images/cat-gfx-elevation.webp": [
-    900,
-    675
-  ],
-  "/images/cat-gfx-facade.webp": [
-    900,
-    675
-  ],
-  "/images/cat-gfx-models.webp": [
-    900,
-    675
-  ],
-  "/images/cat-res-apartments.webp": [
-    900,
-    675
-  ],
-  "/images/cat-res-kitchen.webp": [
-    900,
-    675
-  ],
-  "/images/cat-res-living.webp": [
-    900,
-    675
-  ],
-  "/images/concert-hall-1.webp": [
-    1600,
-    1200
-  ],
-  "/images/concert-hall-carnegie.webp": [
-    1600,
-    1200
-  ],
-  "/images/concert-hall-foyer.webp": [
-    1600,
-    1200
-  ],
-  "/images/concert-hall-interior.webp": [
-    1600,
-    1200
-  ],
-  "/images/contacts.webp": [
-    1920,
-    1280
-  ],
-  "/images/favicon.png": [
+  "/images/brand/favicon.png": [
     16,
     16
   ],
-  "/images/hero-city-massing-model.webp": [
+  "/images/categories/cat-com-dining.webp": [
+    900,
+    675
+  ],
+  "/images/categories/cat-com-retail.webp": [
+    900,
+    675
+  ],
+  "/images/categories/cat-com-workplaces.webp": [
+    900,
+    675
+  ],
+  "/images/categories/cat-gfx-elevation.webp": [
+    900,
+    675
+  ],
+  "/images/categories/cat-gfx-facade.webp": [
+    900,
+    675
+  ],
+  "/images/categories/cat-gfx-models.webp": [
+    900,
+    675
+  ],
+  "/images/categories/cat-res-apartments.webp": [
+    900,
+    675
+  ],
+  "/images/categories/cat-res-kitchen.webp": [
+    900,
+    675
+  ],
+  "/images/categories/cat-res-living.webp": [
+    900,
+    675
+  ],
+  "/images/contact/contacts.webp": [
     1920,
-    1000
+    1280
   ],
-  "/images/hero-concert-hall.webp": [
-    1920,
-    1000
-  ],
-  "/images/hero-elevation-studies.webp": [
-    1920,
-    1000
-  ],
-  "/images/hero-facade-pattern-design.webp": [
-    1920,
-    1000
-  ],
-  "/images/hero-modern-hotel.webp": [
-    1920,
-    1000
-  ],
-  "/images/hero-modern-livingroom-new-york.webp": [
-    1920,
-    1000
-  ],
-  "/images/hero-national-library.webp": [
-    1920,
-    1000
-  ],
-  "/images/hero-residential-care-project.webp": [
-    1920,
-    1000
-  ],
-  "/images/hero-townhouse-design.webp": [
-    1920,
-    1000
-  ],
-  "/images/library-atrium.webp": [
-    1400,
-    1050
-  ],
-  "/images/living-bedroom.webp": [
-    1600,
-    1067
-  ],
-  "/images/living-dining.webp": [
-    1600,
-    1067
-  ],
-  "/images/living-kitchen.webp": [
-    1600,
-    1067
-  ],
-  "/images/living-study.webp": [
-    1600,
-    1067
-  ],
-  "/images/map1.webp": [
+  "/images/contact/map1.webp": [
     176,
     150
+  ],
+  "/images/hero/banner-commercial.webp": [
+    1920,
+    960
+  ],
+  "/images/hero/banner-graphics.webp": [
+    1920,
+    960
+  ],
+  "/images/hero/banner-residential.webp": [
+    1920,
+    960
+  ],
+  "/images/hero/banner-services.webp": [
+    1920,
+    960
+  ],
+  "/images/hero/bg-one.webp": [
+    1600,
+    793
+  ],
+  "/images/hero/bg-three.webp": [
+    1600,
+    793
+  ],
+  "/images/hero/bg-two.webp": [
+    1600,
+    793
+  ],
+  "/images/hero/hero-city-massing-model.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero/hero-concert-hall.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero/hero-elevation-studies.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero/hero-facade-pattern-design.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero/hero-modern-hotel.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero/hero-modern-livingroom-new-york.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero/hero-national-library.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero/hero-residential-care-project.webp": [
+    1920,
+    1000
+  ],
+  "/images/hero/hero-townhouse-design.webp": [
+    1920,
+    1000
   ],
   "/images/partners/one.webp": [
     190,
     50
   ],
-  "/images/permit-electricity.webp": [
+  "/images/permits/permit-electricity.webp": [
     782,
     149
   ],
-  "/images/permit-firefighting.webp": [
+  "/images/permits/permit-firefighting.webp": [
     782,
     148
   ],
-  "/images/permit-municipality.webp": [
+  "/images/permits/permit-municipality.webp": [
     779,
     147
   ],
-  "/images/project-1.webp": [
+  "/images/projects/concert-hall-1.webp": [
+    1600,
+    1200
+  ],
+  "/images/projects/concert-hall-carnegie.webp": [
+    1600,
+    1200
+  ],
+  "/images/projects/concert-hall-foyer.webp": [
+    1600,
+    1200
+  ],
+  "/images/projects/concert-hall-interior.webp": [
+    1600,
+    1200
+  ],
+  "/images/projects/library-atrium.webp": [
+    1400,
+    1050
+  ],
+  "/images/projects/living-bedroom.webp": [
+    1600,
+    1067
+  ],
+  "/images/projects/living-dining.webp": [
+    1600,
+    1067
+  ],
+  "/images/projects/living-kitchen.webp": [
+    1600,
+    1067
+  ],
+  "/images/projects/living-study.webp": [
+    1600,
+    1067
+  ],
+  "/images/projects/project-1.webp": [
     1600,
     781
   ],
-  "/images/project-2.webp": [
+  "/images/projects/project-2.webp": [
     1600,
     781
   ],
-  "/images/project-3.webp": [
+  "/images/projects/project-3.webp": [
     1600,
     781
   ],
-  "/images/projectnew1.webp": [
+  "/images/projects/projectnew1.webp": [
     775,
     889
   ],
-  "/images/projectnew5.webp": [
+  "/images/projects/projectnew5.webp": [
     775,
     889
   ],
-  "/images/projectnew6.webp": [
+  "/images/projects/projectnew6.webp": [
     775,
     889
   ],
-  "/images/projectnew7.webp": [
+  "/images/projects/projectnew7.webp": [
     775,
     889
   ],
-  "/images/projectnew8.webp": [
+  "/images/projects/projectnew8.webp": [
     775,
     889
   ],
-  "/images/service-commercial-tile.webp": [
+  "/images/services/service-commercial-tile.webp": [
     1000,
     1300
   ],
-  "/images/service-commercial.webp": [
+  "/images/services/service-commercial.webp": [
     1200,
     900
   ],
-  "/images/service-graphics-tile.webp": [
+  "/images/services/service-graphics-tile.webp": [
     1000,
     1300
   ],
-  "/images/service-graphics.webp": [
+  "/images/services/service-graphics.webp": [
     1200,
     900
   ],
-  "/images/service-inside1.webp": [
+  "/images/services/service-inside1.webp": [
     990,
     749
   ],
-  "/images/service-inside2.webp": [
+  "/images/services/service-inside2.webp": [
     990,
     749
   ],
-  "/images/service-inside4.webp": [
+  "/images/services/service-inside4.webp": [
     990,
     749
   ],
-  "/images/service-inside5.webp": [
+  "/images/services/service-inside5.webp": [
     990,
     749
   ],
-  "/images/service-residential-tile.webp": [
+  "/images/services/service-residential-tile.webp": [
     1000,
     1300
   ],
-  "/images/service-residential.webp": [
+  "/images/services/service-residential.webp": [
     1200,
     900
   ],
-  "/images/service-three/service3.webp": [
+  "/images/services/service3.webp": [
     1070,
     1170
   ],
-  "/images/team1.webp": [
+  "/images/team/team1.webp": [
     687,
     815
   ],
-  "/images/team2.webp": [
+  "/images/team/team2.webp": [
     687,
     815
   ],
-  "/images/team3.webp": [
+  "/images/team/team3.webp": [
     687,
     815
   ],
-  "/images/team4.webp": [
+  "/images/team/team4.webp": [
     687,
     815
   ],
-  "/images/team5.webp": [
+  "/images/team/team5.webp": [
     687,
     815
   ]

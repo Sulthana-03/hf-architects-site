@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Get in touch with HF Architects. Visit our office in Qibla, Kuwait City, call +965 2224 8711 or send us a message about your project.",
   path: "/contact",
-  image: "/images/contacts.webp",
+  image: "/images/contact/contacts.webp",
 });
 
 export default function ContactPage() {

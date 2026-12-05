@@ -5,9 +5,9 @@ import Img from "@/components/ui/Img";
 import { permitGroups } from "@/data/services";
 
 const logos = [
-  { src: "/images/permit-municipality.webp", alt: "Kuwait Municipality" },
-  { src: "/images/permit-electricity.webp", alt: "Ministry of Electricity & Water & Renewable Energy" },
-  { src: "/images/permit-firefighting.webp", alt: "Kuwait Fire Force" },
+  { src: "/images/permits/permit-municipality.webp", alt: "Kuwait Municipality" },
+  { src: "/images/permits/permit-electricity.webp", alt: "Ministry of Electricity & Water & Renewable Energy" },
+  { src: "/images/permits/permit-firefighting.webp", alt: "Kuwait Fire Force" },
 ];
 
 /** Three authority logos on top; selecting one drops down its permit list. */

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Roboto } from "next/font/google";
 import type { ReactNode } from "react";
 
 // Global styles (order matters: vendor first, theme last)
@@ -20,6 +21,15 @@ import JsonLd from "@/components/seo/JsonLd";
 import { site } from "@/data/site";
 import { absoluteUrl } from "@/lib/seo";
 
+// Self-hosted at build time by next/font: no render-blocking request to Google Fonts.
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-roboto",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -37,7 +47,7 @@ export const metadata: Metadata = {
     "engineering permits Kuwait",
   ],
   alternates: { canonical: absoluteUrl("/") },
-  icons: { icon: "/images/favicon.png", apple: "/images/favicon.png" },
+  icons: { icon: "/images/brand/favicon.png", apple: "/images/brand/favicon.png" },
   openGraph: {
     type: "website",
     siteName: site.name,
@@ -64,7 +74,7 @@ const businessSchema = {
   name: site.name,
   url: site.url,
   description: site.description,
-  logo: `${site.url}/images/HF-logo.svg`,
+  logo: `${site.url}/images/brand/HF-logo.svg`,
   image: `${site.url}${site.ogImage}`,
   email: site.email,
   telephone: site.phone,
@@ -81,7 +91,7 @@ const businessSchema = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={roboto.variable}>
       <body>
         <JsonLd data={businessSchema} />
         <a href="#main-content" className="skip-link">

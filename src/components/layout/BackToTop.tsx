@@ -1,5 +1,7 @@
 "use client";
 
+import { scrollControl } from "@/lib/scroll-lock";
+
 export default function BackToTop() {
   return (
     <button
@@ -7,7 +9,7 @@ export default function BackToTop() {
       type="button"
       aria-label="back to top"
       title="back to top"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => scrollControl.toTop()}
     >
       Back to Top <i className="ph ph-arrow-up"></i>
     </button>

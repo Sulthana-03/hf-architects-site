@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { scrollControl } from "@/lib/scroll-lock";
 import Img from "@/components/ui/Img";
 import type { GalleryImage } from "@/data/projects";
 
@@ -30,7 +31,7 @@ export default function ProjectGallery({ images, title }: { images: GalleryImage
   useEffect(() => {
     if (open === null) return;
     closeRef.current?.focus();
-    document.documentElement.style.overflow = "hidden";
+    scrollControl.lock();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowRight") step(1);
@@ -39,7 +40,7 @@ export default function ProjectGallery({ images, title }: { images: GalleryImage
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = "";
+      scrollControl.unlock();
     };
   }, [open, close, step]);
 

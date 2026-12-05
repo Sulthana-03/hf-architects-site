@@ -30,16 +30,11 @@ export default function TeamGallery() {
                 }
               }}
             >
-              <Img src={member.image} alt={member.name} sizes="(max-width: 768px) 100vw, 40vw" />
+              <Img src={member.image} alt={member.alt} sizes="(max-width: 768px) 100vw, 40vw" />
 
               <div className="team-info">
                 <span>{member.role}</span>
                 <h3>{member.name}</h3>
-                <div className="team-social">
-                  <a href="#">FB</a>
-                  <a href="#">TW</a>
-                  <a href="#">BE</a>
-                </div>
               </div>
             </div>
           ))}

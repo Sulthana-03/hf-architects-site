@@ -34,7 +34,7 @@ export default function Preloader() {
       <div className="preloader-inner">
         <div className="preloader-logo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/HF-logo.svg" alt="" />
+          <img src="/images/brand/HF-logo.svg" alt="" />
         </div>
       </div>
     </div>

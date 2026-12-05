@@ -1,10 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-
 :root {
-  --inter: "Roboto", sans-serif;
-  --fraunces: "Roboto", serif;
-  --elicyon: "Roboto", serif;
-  --maison-neue: "Roboto", sans-serif;
+  --inter: var(--font-roboto), "Roboto", sans-serif;
+  --fraunces: var(--font-roboto), "Roboto", sans-serif;
+  --elicyon: var(--font-roboto), "Roboto", sans-serif;
+  --maison-neue: var(--font-roboto), "Roboto", sans-serif;
   --template-font: var(--inter);
   --heading-font: var(--maison-neue);
   --template-bg: #F5F2EE;
@@ -58,15 +56,11 @@
 html {
   overflow-x: clip;
 }
-html {
-    scroll-behavior: smooth;
-}
-
 body {
   font-family: var(--template-font);
   font-size: 16px;
   line-height: 26px;
-  font-weight: 100;
+  font-weight: 400;
   color: var(--template-color);
   background-color: var(--template-bg);
   overflow-x: clip;
@@ -4207,7 +4201,6 @@ span {
   visibility: hidden;
 }
 .hero-four .img-text {
-  /*background-image: url("/images/clip.webp");*/
   background-size: cover;
   background-position: center;
   color: transparent;
@@ -13161,7 +13154,7 @@ padding-left: 35px;
 .philosophy-quote h4 {
     font-size: 20px;
     line-height: 1.4;
-    color: #91c5ec;
+    color: #2b72a8;
     font-weight: normal;
     margin-bottom: 8px;
 }
@@ -13170,7 +13163,7 @@ padding-left: 35px;
 .philosophy-quote span {
     font-size: 16px;
 	font-weight: normal;
-    color: #858585;
+    color: #666;
 }
 
 /* IMAGES */
@@ -13416,7 +13409,7 @@ padding-left: 35px;
 .service-content p {
     font-size: 18px;
     line-height: 1.9;
-    color: #777;
+    color: #666;
     max-width: 100%;
 	text-align: justify;
     max-height: 0;

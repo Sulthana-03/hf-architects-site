@@ -13,7 +13,7 @@ export const services: Service[] = [
     slug: "commercial-design",
     number: "01",
     title: "Commercial Design",
-    image: "/images/service-commercial.webp",
+    image: "/images/services/service-commercial.webp",
     summary:
       "From offices and retail spaces to hospitality and mixed-use buildings, HF Architects designs commercial environments that work hard for the businesses inside them. We combine clear planning, efficient layouts and a confident architectural identity so that every space supports daily operations, welcomes customers and reflects the brand behind it.",
     details:
@@ -23,7 +23,7 @@ export const services: Service[] = [
     slug: "residential-design",
     number: "02",
     title: "Residential Design",
-    image: "/images/service-residential.webp",
+    image: "/images/services/service-residential.webp",
     summary:
       "A home should feel personal, comfortable and built for the way a family really lives. HF Architects designs private villas, townhouses and apartments with careful attention to light, privacy, space planning and materials, creating homes that are welcoming today and flexible for the years ahead.",
     details:
@@ -33,7 +33,7 @@ export const services: Service[] = [
     slug: "architectural-design",
     number: "03",
     title: "Architectural Design",
-    image: "/images/service-inside1.webp",
+    image: "/images/services/service-inside1.webp",
     summary:
       "HF Architects provides excellent architectural design services across the diverse market segments for local community as well as special clients throughout Kuwait and the GCC region. HF Architects design strategy is to spread our innovative design expertise throughout the region.",
     details:
@@ -43,33 +43,33 @@ export const services: Service[] = [
     slug: "interior-design",
     number: "04",
     title: "Interior Design",
-    image: "/images/service-inside2.webp",
+    image: "/images/services/service-inside2.webp",
     summary:
-      "Interior design is much more than just the quality of a space. It’s more about creating a recognizable environment with a healthy atmosphere under the overall individual or organizational culture. Designing a unique interior to create environments that promote business objectives is one of HF Architects’s main goals.",
+      "Interior design is much more than just the quality of a space. It’s more about creating a recognizable environment with a healthy atmosphere under the overall individual or organizational culture. Designing a unique interior to create environments that promote business objectives is one of HF Architects’ main goals.",
   },
   {
     slug: "graphic-design",
     number: "05",
     title: "Graphic Design",
-    image: "/images/service-graphics.webp",
+    image: "/images/services/service-graphics.webp",
     summary:
-      "A brand today is all about customers’ feelings. We at HF Architects thrive to deliver branding feeling with our conceptual designs that reflect the vision we have for all the brands we work with. At HF Architects we develop brands and branding along with design services that support the mission of building a solid communication systems between any business we work with and their customers.",
+      "A brand today is all about customers’ feelings. We at HF Architects strive to deliver a strong branding feeling with our conceptual designs that reflect the vision we have for all the brands we work with. At HF Architects we develop brands and branding along with design services that support the mission of building a solid communication system between any business we work with and their customers.",
   },
   {
     slug: "landscape-design",
     number: "06",
     title: "Landscape Design",
-    image: "/images/service-inside4.webp",
+    image: "/images/services/service-inside4.webp",
     summary:
-      "When aesthetics, interaction and illusion are applied correctly, harmony in design will result. HF Architects recognize the importance of landscape architecture to create healthy environment. The variety of landscape services that HF Architects offers include Site analysis and plans, Site level design, Planting plans, Material and outdoor furniture selection, Exterior lighting design, Waterfront development and Parking analysis and plans.",
+      "When aesthetics, interaction and illusion are applied correctly, harmony in design will result. HF Architects recognizes the importance of landscape architecture in creating a healthy environment. The variety of landscape services that HF Architects offers include Site analysis and plans, Site level design, Planting plans, Material and outdoor furniture selection, Exterior lighting design, Waterfront development and Parking analysis and plans.",
   },
   {
     slug: "home-styling",
     number: "07",
     title: "Home Styling",
-    image: "/images/service-inside5.webp",
+    image: "/images/services/service-inside5.webp",
     summary:
-      "HF Architects offer Home styling services that specialize in creating interiors of distinction for private and corporate clients. Our elite team of designers, project managers and marketing specialists in Kuwait coordinating with international brands and suppliers locally and in Dubai, Spain, Italy and Turkey.",
+      "HF Architects offers home styling services that specialize in creating interiors of distinction for private and corporate clients. Our elite team of designers, project managers and marketing specialists in Kuwait, coordinating with international brands and suppliers locally and in Dubai, Spain, Italy and Turkey.",
   },
 ];
 

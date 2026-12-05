@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Explore HF Architects projects in three categories: commercial buildings, residential design and architectural graphics, each with its own project pages.",
   path: "/projects",
-  image: "/images/projectnew1.webp",
+  image: "/images/projects/projectnew1.webp",
 });
 
 export default function ProjectsPage() {
@@ -29,7 +29,7 @@ export default function ProjectsPage() {
           })),
         }}
       />
-      <PageBanner title="Projects" crumb="Projects" image="/images/project-2.webp" />
+      <PageBanner title="Projects" crumb="Projects" image="/images/projects/project-2.webp" />
 
       <section className="pd-intro">
         <div className="pd-container pd-intro__inner fade-up">

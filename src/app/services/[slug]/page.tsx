@@ -81,7 +81,7 @@ export default async function ServiceDetailsPage({ params }: { params: Params })
         {!category && (
           <>
             <div className="service-details__poster pt-100 pb-100">
-              <Img src="/images/bg-one.webp" alt="" className="flip-img" />
+              <Img src="/images/hero/bg-one.webp" alt="" className="flip-img" />
             </div>
 
             <div className="container">
