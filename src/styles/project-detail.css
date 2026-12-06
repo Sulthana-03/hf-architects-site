@@ -2062,3 +2062,9 @@ html { font-size: clamp(16px, 0.5vw + 9.17px, 22px); }
 @media (min-width: 1400px) {
   .container, .container-xxl { max-width: 82.5rem; }
 }
+
+/* Ultrawide screens: keep growing the root size (22px at 2560px, about 28px at 3840px) so the
+   whole page keeps its proportions instead of floating in the middle of a huge screen. */
+@media (min-width: 2560px) {
+  html { font-size: min(30px, calc(11px + 0.43vw)); }
+}
