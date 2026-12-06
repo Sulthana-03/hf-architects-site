@@ -8,58 +8,39 @@ export default function Footer() {
   return (
     <footer className="footer-three">
       <div className="container-lg">
-        <div className="row gutter-40 addrow">
-          <div className="col-12 col-md-6 col-xl-3">
-            <div className="footer-three__single footer-three__intro fade-up">
-              <div className="footer__logo lh-0">
-                <Link href="/" aria-label="HF Architects home">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/images/brand/HF-logo-white.svg" alt="HF Architects" className="logo-ch" />
-                </Link>
-              </div>
-            </div>
-          </div>
-          <div className="col-12 col-md-6 col-xl-3">
-            <div className="footer-three__single fade-up" data-delay="200">
-              <ul className="footer-three__address">
-                <li>
-                  <a href={`mailto:${site.email}`} className="text-xl">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/images/icons/mail.svg" alt="" /> {site.email}
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div className="col-12 col-md-6 col-xl-3">
-            <div className="footer-three__single fade-up" data-delay="200">
-              <ul className="footer-three__address">
-                <li>
-                  <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="text-xl">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/images/icons/phone.svg" alt="" /> {site.phone}
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div className="col-12 col-md-6 col-xl-3">
-            <div className="footer-three__single fade-up" data-delay="200">
-              <ul className="footer-three__address">
-                <li>
-                  <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-xl"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/images/icons/location.svg" alt="" /> {site.address}
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
+        <div className="footer-three__top">
+        <div className="footer-three__logo">
+          <Link href="/" aria-label="HF Architects home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/brand/HF-logo-white.svg" alt="HF Architects" className="logo-ch" />
+          </Link>
+        </div>
+
+        <ul className="footer-three__address footer-three__contacts">
+          <li>
+            <a href={`mailto:${site.email}`} className="text-xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/icons/mail.svg" alt="" /> <span>{site.email}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="text-xl"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/icons/location.svg" alt="" /> <span>{site.address}</span>
+            </a>
+          </li>
+          <li>
+            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="text-xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/icons/phone.svg" alt="" /> <span>{site.phone}</span>
+            </a>
+          </li>
+        </ul>
         </div>
       </div>
 

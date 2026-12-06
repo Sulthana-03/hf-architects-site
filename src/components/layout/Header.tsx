@@ -75,7 +75,7 @@ export default function Header() {
                       <div className="header-social">
                         {headerSocial.map((s) => (
                           <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={`share us on ${s.label}`} title={s.label}>
-                            <i className={`ti ${s.icon}`}></i>
+                            <i className={`fa-brands ${s.icon}`}></i>
                           </a>
                         ))}
                       </div>

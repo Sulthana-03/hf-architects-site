@@ -53,7 +53,6 @@ export default function ProjectGallery({ images, title }: { images: GalleryImage
             <h2 id="pd-gallery-title" className="pd-heading">
               {title} — gallery
             </h2>
-            <p className="pd-gallery__intro">Scroll sideways to browse. Select any photo to enlarge it.</p>
           </div>
           <div className="pd-gallery__arrows">
             <button type="button" aria-label="Scroll gallery left" onClick={() => scrollBy(-1)}>
@@ -74,7 +73,6 @@ export default function ProjectGallery({ images, title }: { images: GalleryImage
               <span className="pd-gallery__zoom" aria-hidden="true">
                 <i className="ph ph-arrow-up-right"></i>
               </span>
-              {img.credit && <span className="pd-gallery__credit">{img.credit}</span>}
             </button>
           </li>
         ))}

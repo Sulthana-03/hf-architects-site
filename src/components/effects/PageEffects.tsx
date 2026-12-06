@@ -68,11 +68,12 @@ export default function PageEffects() {
       // fade-up / fade-down / fade-left / fade-right
       Object.entries(FADE_FROM).forEach(([className, from]) => {
         gsap.utils.toArray<HTMLElement>(`.${className}`).forEach((el) => {
-          const delay = parseFloat(el.dataset.delay ?? "") / 1000 || 0;
+          // Template delays (up to 600ms) made text feel slow, so they are capped.
+          const delay = Math.min(parseFloat(el.dataset.delay ?? "") / 1000 || 0, 0.12);
           gsap.from(el, {
-            scrollTrigger: { trigger: el, start: "top 90%", once: true },
+            scrollTrigger: { trigger: el, start: "top 95%", once: true },
             opacity: 0,
-            duration: 0.6,
+            duration: 0.4,
             ease: "power2.out",
             delay,
             ...from,
@@ -86,9 +87,9 @@ export default function PageEffects() {
           gsap.from(el, {
             scrollTrigger: { trigger: el, start: "top 100%", once: true },
             opacity: 0,
-            y: 100,
-            scale: 0.8,
-            duration: 1,
+            y: 60,
+            scale: 0.9,
+            duration: 0.6,
           });
         });
       }
@@ -110,10 +111,10 @@ export default function PageEffects() {
                 autoSplit: true,
                 onSplit(self) {
                   const tl = gsap.timeline({
-                    scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none none" },
+                    scrollTrigger: { trigger: el, start: "top 95%", toggleActions: "play none none none" },
                   });
-                  tl.from(self.lines, { duration: 0.8, yPercent: 100, stagger: 0.1 });
-                  tl.from(self.chars, { duration: 0.8, y: 100, autoAlpha: 0, stagger: 0 }, "-=0.8");
+                  tl.from(self.lines, { duration: 0.45, yPercent: 100, stagger: 0.05, ease: "power2.out" });
+                  tl.from(self.chars, { duration: 0.45, y: 60, autoAlpha: 0, stagger: 0, ease: "power2.out" }, "-=0.45");
                   return tl;
                 },
               });
@@ -131,7 +132,7 @@ export default function PageEffects() {
       timer = setTimeout(() => {
         ScrollTrigger.refresh();
         lenisRef.current?.resize();
-      }, 150);
+      }, 100);
     };
     const observer = new ResizeObserver(remeasure);
     observer.observe(document.body);

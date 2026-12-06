@@ -7,11 +7,19 @@ import { ButtonLink } from "@/components/ui/Button";
 import JsonLd from "@/components/seo/JsonLd";
 import Img from "@/components/ui/Img";
 import { categories } from "@/data/categories";
+import { projects, type ProjectCategory } from "@/data/projects";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 type Params = Promise<{ slug: string }>;
+
+/** Which project category each rich service page showcases in its gallery. */
+const galleryCategory: Record<string, ProjectCategory> = {
+  "commercial-design": "Commercial",
+  "residential-design": "Residential",
+  "graphic-design": "Graphics",
+};
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -35,6 +43,10 @@ export default async function ServiceDetailsPage({ params }: { params: Params })
   const service = services.find((s) => s.slug === slug);
   if (!service) notFound();
   const category = categories[service.slug];
+  const galleryImages = projects
+    .filter((p) => p.category === galleryCategory[service.slug])
+    .flatMap((p) => p.gallery)
+    .filter((img, i, all) => all.findIndex((x) => x.image === img.image) === i);
 
   return (
     <>
@@ -98,7 +110,7 @@ export default async function ServiceDetailsPage({ params }: { params: Params })
         )}
       </section>
 
-      {category && <CategoryDetail content={category} />}
+      {category && <CategoryDetail content={category} gallery={galleryImages} title={service.title} />}
     </>
   );
 }

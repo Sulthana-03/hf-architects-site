@@ -62,6 +62,7 @@ export default function AboutAccordion() {
               aria-controls={`ab-panel-${i}`}
               tabIndex={active === i ? 0 : -1}
               className={`ab-tab${active === i ? " is-active" : ""}`}
+              onMouseEnter={() => setActive(i)}
               onClick={() => setActive(i)}
               onKeyDown={onKeyDown}
             >

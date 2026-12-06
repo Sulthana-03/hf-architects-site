@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { Fragment } from "react";
 import JsonLd from "@/components/seo/JsonLd";
 import Img from "@/components/ui/Img";
 import { absoluteUrl } from "@/lib/seo";
@@ -7,8 +5,8 @@ import { absoluteUrl } from "@/lib/seo";
 export type Crumb = { label: string; href?: string };
 
 /**
- * Dark title banner with breadcrumb used at the top of every inner page.
- * Renders the page's only <h1> and a matching BreadcrumbList for search engines.
+ * Dark title banner used at the top of every inner page.
+ * Renders the page's only <h1>. The breadcrumb is not shown, but its BreadcrumbList is kept in the page data for search engines.
  * `crumb` (a string) is shorthand for a single trailing crumb after "Home".
  */
 export default function PageBanner({
@@ -44,16 +42,6 @@ export default function PageBanner({
           <div className="col-12">
             <div className="service-banner__intro text-center">
               <h1 className="title-animation fw-5 text-white neutral-top">{title}</h1>
-              <nav className="sub-title light-sub-title mt-20" aria-label="Breadcrumb">
-                <ul>
-                  {trail.map((c, i) => (
-                    <Fragment key={c.label}>
-                      {i > 0 && <li className="dot" aria-hidden="true"></li>}
-                      <li>{c.href ? <Link href={c.href}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}</li>
-                    </Fragment>
-                  ))}
-                </ul>
-              </nav>
             </div>
           </div>
         </div>

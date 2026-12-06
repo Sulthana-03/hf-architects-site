@@ -27,9 +27,9 @@ export const navLinks = [
 
 /** Header uses Tabler icons, footer uses Font Awesome brands. */
 export const headerSocial = [
-  { label: "facebook", href: "#", icon: "ti-brand-facebook" },
-  { label: "instagram", href: "#", icon: "ti-brand-instagram" },
-  { label: "linkedin", href: "#", icon: "ti-brand-linkedin" },
+  { label: "facebook", href: "#", icon: "fa-facebook" },
+  { label: "instagram", href: "#", icon: "fa-instagram" },
+  { label: "linkedin", href: "#", icon: "fa-linkedin" },
 ];
 
 export const footerSocial = [

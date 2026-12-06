@@ -592,8 +592,8 @@ img {
   outline: 0px;
   -o-object-fit: cover;
      object-fit: cover;
-  -o-object-position: left top;
-     object-position: left top;
+  -o-object-position: center;
+     object-position: center;
 }
 
 i {

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Img from "@/components/ui/Img";
 import { projectLocation, projects, type ProjectCategory } from "@/data/projects";
 
@@ -23,24 +26,62 @@ const groups: { category: ProjectCategory; id: string; title: string; text: stri
   },
 ];
 
-/** Projects page body: three categories, each with its three projects. */
+/** Projects page body: category tabs (Commercial first); only the selected category's projects are shown. */
 export default function ProjectGrid() {
+  const [active, setActive] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Deep links such as /projects#residential open that tab.
+  useEffect(() => {
+    const index = groups.findIndex((g) => `#${g.id}` === window.location.hash);
+    if (index > 0) setActive(index);
+  }, []);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    const next = (active + dir + groups.length) % groups.length;
+    setActive(next);
+    tabs.current[next]?.focus();
+  };
+
   return (
     <section className="pj-section">
       <div className="pd-container">
-        <nav className="pj-jump" aria-label="Project categories">
-          {groups.map((g) => (
-            <a key={g.id} href={`#${g.id}`}>
+        <div className="pj-jump" role="tablist" aria-label="Project categories">
+          {groups.map((g, i) => (
+            <button
+              key={g.id}
+              ref={(el) => {
+                tabs.current[i] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`pj-tab-${g.id}`}
+              aria-selected={active === i}
+              aria-controls={`pj-panel-${g.id}`}
+              tabIndex={active === i ? 0 : -1}
+              className={active === i ? "is-active" : undefined}
+              onClick={() => setActive(i)}
+              onKeyDown={onKeyDown}
+            >
               {g.title}
-            </a>
+            </button>
           ))}
-        </nav>
+        </div>
 
-        {groups.map((group) => (
-          <div key={group.id} id={group.id} className="pj-group">
+        {groups.map((group, i) => (
+          <div
+            key={group.id}
+            id={`pj-panel-${group.id}`}
+            role="tabpanel"
+            aria-labelledby={`pj-tab-${group.id}`}
+            hidden={active !== i}
+            className="pj-group"
+          >
             <header className="pj-group__head">
               <h2>{group.title}</h2>
-              <p>{group.text}</p>
             </header>
             <div className="pj-cards">
               {projects

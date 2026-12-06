@@ -17,6 +17,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Preloader from "@/components/layout/Preloader";
 import PageEffects from "@/components/effects/PageEffects";
+import Prefetcher from "@/components/effects/Prefetcher";
 import JsonLd from "@/components/seo/JsonLd";
 import { site } from "@/data/site";
 import { absoluteUrl } from "@/lib/seo";
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Footer />
         </div>
         <PageEffects />
+        <Prefetcher />
       </body>
     </html>
   );
