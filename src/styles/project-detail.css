@@ -1771,7 +1771,6 @@
   border: 1px solid #cfc8bd;
   box-shadow: 0 4px 14px rgba(31, 34, 38, 0.18);
 }
-.location-map img { filter: contrast(1.1) brightness(0.95); }
 
 /* No fade or colour transition while the remembered tab is being restored */
 .pj-restoring .pj-jump button,
