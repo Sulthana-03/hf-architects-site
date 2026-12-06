@@ -78,7 +78,6 @@ export default function ContactSection() {
                 <div className="office-location fade-up" data-delay="100">
                   <div className="location-map">
                     <Img src="/images/contact/kuwait-map.webp" alt="Map of Kuwait City showing the area of our head office" sizes="(max-width: 992px) 100vw, 20vw" />
-                    <small className="location-map__credit">© OpenStreetMap contributors</small>
                   </div>
                   <div className="location-content">
                     <p className="text-xxl fw-5 template-color">Our Head Office:</p>

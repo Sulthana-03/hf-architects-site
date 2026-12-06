@@ -25,18 +25,84 @@ const FADE_FROM: Record<string, gsap.TweenVars> = {
 export default function PageEffects() {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
-  const firstRender = useRef(true);
+  const previousPath = useRef(pathname);
 
-  // Every page change starts at the top (Lenis keeps its own scroll position, so
-  // Next's default scroll-to-top is not enough). Skipped on the very first load so
-  // the browser can still restore position after a refresh.
+  // Remember where the visitor was on every page, so the Back button can return them to the same spot.
+  const fromHistory = useRef(false);
+  const holdSave = useRef(false); // true while a refresh is putting the visitor back where they were
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const save = () => {
+      if (holdSave.current) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => sessionStorage.setItem(`hf-scroll:${location.pathname}`, String(Math.round(window.scrollY))), 120);
+    };
+    const onPop = () => {
+      fromHistory.current = true;
+    };
+    window.addEventListener("scroll", save, { passive: true });
+    window.addEventListener("popstate", onPop);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", save);
+      window.removeEventListener("popstate", onPop);
+    };
+  }, []);
+
+  // Refresh (or Back from another site): return to the spot the visitor was at. The page keeps
+  // growing while images load, so try a few times, and stop as soon as the visitor scrolls.
+  // Runs once per page load (React may run it twice in development, which is harmless).
+  useEffect(() => {
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const saved = Number(sessionStorage.getItem(`hf-scroll:${location.pathname}`));
+    if (!((nav?.type === "reload" || nav?.type === "back_forward") && saved > 0)) return;
+
+    history.scrollRestoration = "manual";
+    holdSave.current = true;
+    let stop = false;
+    const cancel = () => {
+      stop = true;
+    };
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    events.forEach((e) => window.addEventListener(e, cancel, { once: true, passive: true }));
+    const timers = [0, 250, 700, 1400, 2200].map((ms) =>
+      setTimeout(() => {
+        if (stop) return;
+        lenisRef.current?.scrollTo(saved, { immediate: true, force: true });
+        window.scrollTo({ top: saved, left: 0, behavior: "instant" });
+      }, ms),
+    );
+    const done = setTimeout(() => {
+      holdSave.current = false;
+    }, 2400);
+    return () => {
+      timers.forEach(clearTimeout);
+      clearTimeout(done);
+      holdSave.current = false;
+      events.forEach((e) => window.removeEventListener(e, cancel));
+    };
+  }, []);
+
+  // Every new page starts at the top (Lenis keeps its own scroll position, so Next's default
+  // scroll-to-top is not enough). Going Back/Forward restores the saved position instead.
+  useEffect(() => {
+    if (previousPath.current === pathname) return; // first load of the document: nothing changed
+    previousPath.current = pathname;
+
+    const goTo = (y: number) => {
+      lenisRef.current?.scrollTo(y, { immediate: true, force: true });
+      window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    };
+    if (fromHistory.current) {
+      fromHistory.current = false;
+      const saved = Number(sessionStorage.getItem(`hf-scroll:${pathname}`));
+      if (saved > 0) {
+        // The page may still be growing (images), so try a few times.
+        const timers = [0, 150, 500].map((ms) => setTimeout(() => goTo(saved), ms));
+        return () => timers.forEach(clearTimeout);
+      }
     }
-    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    goTo(0);
   }, [pathname]);
 
   // Smooth scroll — created once.
