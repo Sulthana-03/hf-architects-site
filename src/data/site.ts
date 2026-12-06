@@ -39,7 +39,7 @@ export const footerSocial = [
 ];
 
 export const mobileSocial = [
-  { label: "Instagram", href: "#" },
-  { label: "Facebook", href: "#" },
-  { label: "LinkedIn", href: "#" },
+  { label: "Facebook", href: "#", icon: "fa-facebook" },
+  { label: "Instagram", href: "#", icon: "fa-instagram" },
+  { label: "LinkedIn", href: "#", icon: "fa-linkedin" },
 ];

@@ -26,7 +26,7 @@ svg {
 }
 /* the logo should never be wider than a small phone */
 .preloader-logo {
-  width: min(220px, 55vw);
+  width: min(13.75rem, 55vw);
 }
 
 /* Fluid text that main.css leaves at desktop size on phones */
@@ -40,7 +40,7 @@ svg {
 .hero-three {
   height: 100vh; /* fallback */
   height: 100svh;
-  min-height: 560px;
+  min-height: 35rem;
 }
 
 /* subtle Ken-Burns zoom on the active background */
@@ -59,45 +59,45 @@ svg {
 /* ---------- tablets & below (≤ 991px) ---------- */
 @media (max-width: 991px) {
   .section-top h2 {
-    font-size: clamp(22px, 4vw, 32px);
+    font-size: clamp(1.375rem, 4vw, 2rem);
   }
 }
 
 /* ---------- large phones (≤ 767px) ---------- */
 @media (max-width: 767px) {
   .hero-three .hero-three__content {
-    padding-inline: 48px; /* keep the text clear of the prev / next arrows */
+    padding-inline: 3rem; /* keep the text clear of the prev / next arrows */
   }
   .hero-three .title-lg {
-    font-size: clamp(28px, 8vw, 40px);
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
     line-height: 1.15;
   }
   .hero-three p {
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.5;
   }
 
   .service-banner__intro h1,
   .service-banner__intro h2 {
-    font-size: clamp(26px, 8vw, 40px);
+    font-size: clamp(1.625rem, 8vw, 2.5rem);
     line-height: 1.2;
     overflow-wrap: anywhere;
   }
 
   .contact-form__inner {
-    padding-top: 100px !important;
-    padding-bottom: 60px !important;
+    padding-top: 6.25rem !important;
+    padding-bottom: 3.75rem !important;
   }
   .contact-form__content-intro h2,
   .contact-form__content-intro h1 {
-    font-size: clamp(26px, 7vw, 34px);
+    font-size: clamp(1.625rem, 7vw, 2.125rem);
   }
   .contact-form__main {
-    padding: 24px 18px;
+    padding: 1.5rem 1.125rem;
   }
 
   .news__thumb {
-    min-height: 220px;
+    min-height: 13.75rem;
   }
 }
 
@@ -108,20 +108,20 @@ svg {
     display: none;
   }
   .navbar-logo img {
-    max-width: 150px;
+    max-width: 9.375rem;
     height: auto;
   }
 
   .section-top {
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 0.875rem;
   }
   .section-top h2 {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
 
   .cta-section .cta-content h2 {
-    font-size: clamp(26px, 8vw, 34px);
+    font-size: clamp(1.625rem, 8vw, 2.125rem);
     line-height: 1.2;
   }
 
@@ -134,7 +134,7 @@ svg {
 @media (min-width: 1920px) {
   .container-lg,
   .container {
-    max-width: 1600px;
+    max-width: 100rem;
   }
 }
 
@@ -152,7 +152,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Contact page has no banner: leave room for the fixed header above the form */
 .contact-form .contact-form__inner--page {
-  padding-top: clamp(120px, 13vw, 190px);
+  padding-top: clamp(7.5rem, 13vw, 11.875rem);
 }
 .contact-form__content-intro h1 {
   margin: 0;
@@ -171,8 +171,8 @@ h1, h2, h3, h4, h5, h6 {
 /* Home service tiles: titles stay readable on any photo */
 .news .news__name h3 {
   margin: 0;
-  padding: 8px 22px;
-  font-size: clamp(14px, 1.1vw, 17px);
+  padding: 0.5rem 1.375rem;
+  font-size: clamp(0.875rem, 1.1vw, 1.0625rem);
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #fff;
@@ -187,35 +187,55 @@ h1, h2, h3, h4, h5, h6 {
   background-color: #fff;
 }
 .news .row {
-  --bs-gutter-x: 12px;
+  --bs-gutter-x: 0.75rem;
 }
 .news .container-fluid {
   padding-inline: 0;
 }
 @media (max-width: 767px) {
   .news .row {
-    --bs-gutter-y: 12px;
+    --bs-gutter-y: 0.75rem;
   }
 }
 
-/* Justified copy only from 768px up; narrow screens stay left-aligned to avoid rivers of white space. */
+/* Phones: body paragraphs stay justified; words are never split with hyphens.
+   Short centred intros, cards and numbered steps are left as they are. */
 @media (max-width: 767px) {
-.ab-copy p,
 .about-content p,
 .about-philosophy p,
 .about-three__content p,
-.cat-card__body p,
-.cat-step p,
-.pd-features__item p,
-.pd-text,
 .process-content p,
 .service-content p,
 .service-details__content p,
 .text-justify,
 .work-process__inner-content p,
 .work-two__text-single p:nth-of-type(2) {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+  text-wrap: pretty;
+  word-spacing: -0.02em;
+}
+/* Very narrow screens: with no hyphens, justified lines open big gaps
+   between words, so those paragraphs revert to a clean left edge. */
+@media (max-width: 480px) {
+  .about-content p,
+  .about-philosophy p,
+  .about-three__content p,
+  .process-content p,
+  .service-content p,
+  .service-details__content p,
+  .text-justify,
+  .work-process__inner-content p,
+  .work-two__text-single p:nth-of-type(2) {
+    text-align: left;
+  }
+}
+.pd-text,
+.cat-card__body p,
+.cat-step p {
   text-align: left;
-  text-justify: auto;
   hyphens: none;
 }
 }

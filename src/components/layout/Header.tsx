@@ -133,8 +133,8 @@ export default function Header() {
             <ul className="social">
               {mobileSocial.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noreferrer" aria-label={`share us on ${s.label}`} title={s.label} className="hover-line-bottom-gray">
-                    {s.label}
+                  <a href={s.href} target="_blank" rel="noreferrer" aria-label={`share us on ${s.label}`} title={s.label} className="mobile-menu__icon">
+                    <i className={`fa-brands ${s.icon}`} aria-hidden="true"></i>
                   </a>
                 </li>
               ))}
