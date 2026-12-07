@@ -2235,7 +2235,7 @@ a, button, input, textarea,
   border: 1px solid transparent;
   border-radius: 999px;
   cursor: pointer;
-  transition: var(--transition);
+  transition: none; /* the selected colour changes at once, with no fade */
 }
 @media (hover: hover) { .pjt-labels button:hover { border-color: #91c5ec; } }
 .pjt-labels button:focus-visible { outline: 3px solid #91c5ec; outline-offset: 2px; }
