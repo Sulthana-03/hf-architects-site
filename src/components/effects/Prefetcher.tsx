@@ -7,12 +7,12 @@ import { projects } from "@/data/projects";
 import { services } from "@/data/services";
 import { navLinks } from "@/data/site";
 
-const MAX_PARALLEL = 3;
+const MAX_PARALLEL = 8;
 
 /**
- * Once the current page has finished loading and the browser is idle, quietly
- * downloads every other page (HTML/JS data) and every site image in the
- * background, so moving around the site feels instant.
+ * As soon as the site starts, downloads every other page (HTML/JS data) and every site
+ * image in parallel with the current page, at low priority so it never slows the page the
+ * visitor is looking at. The whole site is in the browser before they click anything.
  * Skipped on data-saver mode and slow (2G) connections.
  */
 export default function Prefetcher() {
@@ -23,11 +23,8 @@ export default function Prefetcher() {
     if (conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? "")) return;
 
     let cancelled = false;
-    const idle = (cb: () => void) =>
-      typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(cb, { timeout: 3000 }) : setTimeout(cb, 1500);
-
     const start = () =>
-      idle(() => {
+      setTimeout(() => {
         if (cancelled) return;
 
         // 1. Every page: nav pages, each service and each project.
@@ -38,7 +35,7 @@ export default function Prefetcher() {
         ];
         for (const href of new Set(pages)) router.prefetch(href);
 
-        // 2. Every image, a few at a time so it never competes with what the visitor is doing.
+        // 2. Every image, several in parallel, at low priority.
         const queue = Object.keys(imageSizes);
         const next = () => {
           if (cancelled) return;
@@ -51,14 +48,14 @@ export default function Prefetcher() {
           img.src = src;
         };
         for (let i = 0; i < MAX_PARALLEL; i++) next();
-      });
+      }, 0);
 
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    // Start straight away, in parallel with the current page: low-priority requests never
+    // block the page's own files, so everything keeps downloading while the visitor reads.
+    start();
 
     return () => {
       cancelled = true;
-      window.removeEventListener("load", start);
     };
   }, [router]);
 

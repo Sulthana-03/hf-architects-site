@@ -42,6 +42,26 @@ export default function Header() {
     return () => scrollControl.unlock();
   }, [menuOpen]);
 
+  // Clicking a link to the page you are already on (navbar, phone menu, logo, footer)
+  // scrolls back to its top. Refresh and Back still keep your place.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!link || link.target === "_blank") return;
+      const url = new URL(link.href, location.href);
+      const clean = (path: string) => path.replace(/\/+$/, "") || "/";
+      if (url.origin !== location.origin || url.hash || url.search) return;
+      if (clean(url.pathname) !== clean(location.pathname)) return;
+      e.preventDefault();
+      setMenuOpen(false);
+      // Wait a moment so an open phone menu has released the scroll lock.
+      setTimeout(() => scrollControl.toTop(), 60);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
   const close = () => setMenuOpen(false);
 
   return (

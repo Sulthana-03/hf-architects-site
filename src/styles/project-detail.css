@@ -2056,15 +2056,123 @@ section.pd-gallery.pd-gallery { padding-top: 3.25rem; }
 /* ==========================================================================
    Root-based sizing: the root font size follows the viewport, and every size
    written in rem (spacing, type, widths) scales from it.
-   16px up to a 1366px laptop, then grows smoothly to 22px on very large screens.
+   16px up to a 1600px screen (the original sizes), then grows gently on larger screens.
    ========================================================================== */
-html { font-size: clamp(16px, 0.5vw + 9.17px, 22px); }
+html { font-size: clamp(16px, 12px + 0.25vw, 24px); }
 @media (min-width: 1400px) {
   .container, .container-xxl { max-width: 82.5rem; }
 }
 
-/* Ultrawide screens: keep growing the root size (22px at 2560px, about 28px at 3840px) so the
-   whole page keeps its proportions instead of floating in the middle of a huge screen. */
-@media (min-width: 2560px) {
-  html { font-size: min(30px, calc(11px + 0.43vw)); }
+/* Work process accordion: collapsed steps show only the title, no half-cut line of text underneath */
+.work-process__single .work-process__inner-content { transition: opacity 0.3s ease; }
+.work-process__single:not(.active):not(:hover) .work-process__inner-content { opacity: 0; }
+
+
+/* Category pages: the gap between the slider and "Let's talk about your project"
+   equals the gap below that block, both scaling with the root size. */
+section.pd-gallery.pd-gallery:has(+ .cat-close) { padding-bottom: clamp(2.5rem, 4vw, 4.5rem); }
+section.pd-gallery.pd-gallery + .cat-close.cat-close { padding-top: 0; padding-bottom: clamp(2.5rem, 4vw, 4.5rem); }
+
+/* Services page: a little less space between the last service and "Government Approvals" */
+@media (min-width: 768px) {
+  .process-section { padding-bottom: 1.5rem; }
+  .pm-section { padding-top: clamp(2.5rem, 4.5vw, 4.5rem); }
+}
+
+/* Phones, service pages: space above the heading, normal weight, less space below it, justified copy */
+@media (max-width: 767px) {
+  .service-details__content { padding-top: 2.25rem; }
+  .service-details__content p.dot-left {
+    font-size: 1.125rem;
+    line-height: 1.25;
+    text-align: left;
+  }
+  .service-details__content p.dot-left::before { top: 50%; }
+  .service-details__content p.dot-left + p.mt-40 {
+    margin-top: 0.75rem;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: none;
+    text-wrap: pretty;
+  }
+}
+
+/* Phones, category service pages: the beige block ends halfway between the button and "Gallery" */
+@media (max-width: 767px) {
+  section.service-details.pb-100 { padding-bottom: 2.75rem; }
+  section.service-details + section.pd-gallery.pd-gallery { padding-top: 2.3125rem; }
+}
+
+/* Phones, project pages: justified overview text, no hyphens */
+@media (max-width: 767px) {
+  .pd-overview .pd-text {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: none;
+    -webkit-hyphens: none;
+    text-wrap: pretty;
+  }
+}
+
+/* Phones, Projects page intro: justified (trial), last line centred to keep the centred layout */
+@media (max-width: 767px) {
+  .pd-intro__inner .pd-text {
+    text-align: justify;
+    text-align-last: center;
+    text-justify: inter-word;
+    hyphens: none;
+    -webkit-hyphens: none;
+    text-wrap: pretty;
+  }
+}
+
+/* Projects tabs: respond at once on click; only hover gets a very short fade */
+.pj-jump button { transition: background-color 0.1s ease, color 0.1s ease; }
+.pj-jump button.is-active { transition: none; }
+.pj-jump button:not(.is-active):not(:hover) { transition: none; }
+.pj-animate .pj-group { animation-duration: 0.15s; }
+
+/* Fact strip on two rows (3 columns): carry the divider under the third column too.
+   margin-bottom -1px puts it on the same pixel row as the dividers beside it. */
+@media (min-width: 576px) and (max-width: 1199px) {
+  .pd-stats__item:nth-child(3) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: -1px;
+  }
+}
+
+/* Site-wide responsiveness: hover, tap and tab feedback should feel immediate.
+   Decorative motion (hero, team cards, work-process opening) keeps its own timing. */
+:root { --transition: all 0.2s ease; }
+a, button, input, textarea,
+.skip-link, .back-to-top, .btn-primary, .btn-secondary, .btn-quinary,
+.open-offcanvas-nav, .close-mobile-menu, .mobile-menu__icon,
+.prev-hero, .next-hero, .pm-logo, .pj-card, .process-image__btn {
+  transition-duration: 0.2s !important;
+}
+/* Tabs and accordion: selected state changes at once, content appears quickly */
+.ab-tab, .ab-tab.is-active, .pm-logo.is-open { transition-duration: 0.1s !important; }
+.ab-panel, .pm-panel { animation-duration: 0.15s !important; }
+.pj-jump button.is-active,
+.pj-jump button:not(.is-active):not(:hover) { transition: none !important; }
+
+/* Social glyphs sit about 1/16em high inside their font box; nudge them to the true centre.
+   Uses em, so it scales with the icon size on any screen. */
+.header-social a i,
+.footer-three-bottom .social-icons a i,
+.mobile-menu__social a i {
+  position: relative;
+  top: 0.035em;
+}
+
+/* Phones, Services page: justified service descriptions at every phone width, no hyphens */
+@media (max-width: 767px) {
+  .process-section .process-content p {
+    max-width: none; /* right edge lines up with the photo */
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: none;
+    -webkit-hyphens: none;
+    text-wrap: pretty;
+  }
 }
