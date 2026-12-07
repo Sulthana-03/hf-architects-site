@@ -2226,13 +2226,27 @@ a, button, input, textarea,
   padding: clamp(1.5rem, 3vw, 2.5rem) 1rem;
   list-style: none;
 }
-.pjt-labels li {
+.pjt-labels button {
   padding: 0.625rem 1.5rem;
   font-size: 0.9375rem;
   font-weight: 500;
   color: #333;
   background: #f5f2ee;
+  border: 1px solid transparent;
   border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+@media (hover: hover) { .pjt-labels button:hover { border-color: #91c5ec; } }
+.pjt-labels button:focus-visible { outline: 3px solid #91c5ec; outline-offset: 2px; }
+.pjt-labels button[aria-pressed="true"] { color: #fff; background: #212324; border-color: #212324; }
+/* phones: all four buttons stay on one row */
+@media (max-width: 575px) {
+  .pjt-labels { gap: 0.375rem; padding-inline: 0.5rem; }
+  .pjt-labels button { padding: 0.5rem 0.75rem; font-size: 0.8125rem; }
+}
+@media (max-width: 359px) {
+  .pjt-labels button { padding-inline: 0.5rem; }
 }
 .pjt-grid { display: flex; flex-wrap: wrap; }
 .pjt-tile {
