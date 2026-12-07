@@ -2318,3 +2318,8 @@ a, button, input, textarea,
 @media (min-width: 1200px) {
   .pd-gallery:not(:has(.pd-gallery__slide:nth-child(5))) .pd-gallery__arrows { display: none; }
 }
+
+/* About page, phones: less space between the story section and "Professional Team" (about 48px) */
+@media (max-width: 767px) {
+  section.ab-section.ab-section { padding-bottom: 1rem; }
+}
