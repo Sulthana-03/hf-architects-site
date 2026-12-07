@@ -5,33 +5,59 @@ import { useLayoutEffect, useState } from "react";
 import Img from "@/components/ui/Img";
 import { listedProjects, type ProjectCategory } from "@/data/projects";
 
-type Filter = "All" | ProjectCategory;
+const filters: ProjectCategory[] = ["Commercial", "Residential", "Graphics"];
 
-const filters: Filter[] = ["All", "Commercial", "Residential", "Graphics"];
+// Order of the full grid, mixed so that neighbouring tiles are never the same category
+// (four, two or one per row). A project not named here goes to the end.
+const mixedOrder = [
+  "modern-hotel",
+  "residential-care-project",
+  "city-massing-model",
+  "concert-hall",
+  "modern-livingroom-new-york",
+  "elevation-studies",
+  "national-library",
+  "townhouse-design",
+];
+const rank = (slug: string) => (mixedOrder.indexOf(slug) + 1 || mixedOrder.length + 1);
+const mixed = [...listedProjects].sort((a, b) => rank(a.slug) - rank(b.slug));
+
+// Set once the grid has been built in this browser document (survives in-site navigation).
+let documentHandled = false;
 
 /**
  * Projects page body: category buttons above an edge-to-edge grid of project photo tiles.
- * "All" shows every listed project; a category shows only its own. The choice is kept in the
- * address (/projects#residential), so Back from a project returns to the same category.
+ * With no button selected every listed project shows; a category shows only its own, and clicking
+ * it again shows everything. The choice is kept in the address (/projects#residential), so Back
+ * from a project returns to the same category. Refreshing the page shows everything again.
  */
 export default function ProjectGrid() {
-  const [active, setActive] = useState<Filter>("All");
+  const [active, setActive] = useState<ProjectCategory | null>(null);
 
   useLayoutEffect(() => {
+    // The browser reports "reload" for the whole visit after a refresh, so only the first build
+    // counts, and only if the page that was refreshed is this one.
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (!documentHandled && nav?.type === "reload" && new URL(nav.name).pathname === window.location.pathname) {
+      history.replaceState(history.state, "", window.location.pathname);
+    }
+    documentHandled = true;
+
     const fromAddress = () =>
-      setActive(filters.find((f) => `#${f.toLowerCase()}` === window.location.hash) ?? "All");
+      setActive(filters.find((f) => `#${f.toLowerCase()}` === window.location.hash) ?? null);
     fromAddress();
     window.addEventListener("hashchange", fromAddress);
     return () => window.removeEventListener("hashchange", fromAddress);
   }, []);
 
-  const select = (filter: Filter) => {
-    setActive(filter);
+  const select = (filter: ProjectCategory) => {
+    const next = filter === active ? null : filter;
+    setActive(next);
     const path = window.location.pathname;
-    history.replaceState(history.state, "", filter === "All" ? path : `${path}#${filter.toLowerCase()}`);
+    history.replaceState(history.state, "", next ? `${path}#${next.toLowerCase()}` : path);
   };
 
-  const shown = active === "All" ? listedProjects : listedProjects.filter((p) => p.category === active);
+  const shown = active ? listedProjects.filter((p) => p.category === active) : mixed;
 
   return (
     <section className="pjt-section">
