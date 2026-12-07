@@ -25,7 +25,13 @@ export default function ProjectGallery({ images, title }: { images: GalleryImage
 
   const scrollBy = (dir: number) => {
     const el = track.current;
-    if (el) el.scrollBy({ left: dir * Math.max(280, el.clientWidth * 0.8), behavior: "smooth" });
+    if (!el) return;
+    const end = el.scrollWidth - el.clientWidth;
+    // past the last photo go back to the first, and the other way round
+    if (dir > 0 && el.scrollLeft >= end - 2) el.scrollTo({ left: 0, behavior: "smooth" });
+    else if (dir < 0 && el.scrollLeft <= 2) el.scrollTo({ left: end, behavior: "smooth" });
+    // otherwise one full screen of photos at a time
+    else el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
   };
 
   useEffect(() => {

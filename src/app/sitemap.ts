@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/data/projects";
+import { listedProjects } from "@/data/projects";
 import { services } from "@/data/services";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/services", 0.9),
     ...services.map((s) => entry(`/services/${s.slug}`, 0.7)),
     entry("/projects", 0.9, "weekly"),
-    ...projects.map((p) => entry(`/projects/${p.slug}`, 0.8)),
+    ...listedProjects.map((p) => entry(`/projects/${p.slug}`, 0.8)),
     entry("/contact", 0.8),
   ];
 }

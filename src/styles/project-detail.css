@@ -846,7 +846,7 @@
 }
 .ab-head .pd-heading span {
   display: block;
-  color: #2b72a8;
+  color: #91c5ec;
 }
 .ab-facts {
   display: flex;
@@ -897,7 +897,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: #2b72a8;
+  color: #91c5ec;
 }
 .ab-tab:hover {
   color: #111;
@@ -977,7 +977,7 @@
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.2em;
-  color: #2b72a8;
+  color: #91c5ec;
 }
 .ab-copy h3 {
   margin: 0 0 1.375rem;
@@ -1257,7 +1257,7 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #2b72a8;
+  color: #91c5ec;
 }
 .pj-card h3 {
   margin: 0 0 0.625rem;
@@ -1275,7 +1275,7 @@
   transition: color 0.3s ease;
 }
 .pj-card:hover .pj-card__more {
-  color: #2b72a8;
+  color: #91c5ec;
 }
 @media (max-width: 991px) {
   .pj-cards {
@@ -1434,8 +1434,8 @@
 .pd-pager__link:focus-visible,
 .pd-pager__link:active {
   background: #f5f2ee;
-  border-color: #4f93c8;
-  box-shadow: 0 0 0 1px #4f93c8;
+  border-color: #91c5ec;
+  box-shadow: 0 0 0 1px #91c5ec;
 }
 .pd-pager__thumb {
   position: relative;
@@ -1470,7 +1470,7 @@
 }
 .pd-pager__label {
   font-size: 0.6875rem;
-  color: #2b72a8;
+  color: #91c5ec;
 }
 .pd-pager__title {
   font-size: clamp(1rem, 1.6vw, 1.3125rem);
@@ -2175,4 +2175,146 @@ a, button, input, textarea,
     -webkit-hyphens: none;
     text-wrap: pretty;
   }
+}
+
+/* Gallery end to end: photos run from the left edge of the screen to the right edge and touch
+   each other. The heading and arrows stay aligned with the page text. */
+.pd-gallery .pd-gallery__track {
+  gap: 0;
+  padding-inline: 0;
+  padding-bottom: 0;
+  scroll-padding-inline: 0;
+}
+.pd-gallery .pd-gallery__slide,
+.pd-gallery .pd-gallery__slide button { border-radius: 0; }
+/* keep the keyboard focus ring visible now that slides touch the edges */
+.pd-gallery .pd-gallery__slide button:focus-visible { outline-offset: -3px; }
+
+/* Thin gap between gallery photos; the strip still reaches both screen edges */
+.pd-gallery .pd-gallery__track { gap: 0.375rem; }
+
+/* Gallery shows whole photos only, all the same size, filling the screen edge to edge:
+   3 across on desktop, 2 on tablet, 1 on phones. No half-cut photo at the side. */
+.pd-gallery .pd-gallery__track .pd-gallery__slide {
+  flex: 0 0 calc((100% - 2 * 0.375rem) / 3);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+@media (max-width: 1199px) {
+  .pd-gallery .pd-gallery__track .pd-gallery__slide { flex-basis: calc((100% - 0.375rem) / 2); }
+}
+@media (max-width: 767px) {
+  .pd-gallery .pd-gallery__track .pd-gallery__slide { flex-basis: 100%; }
+}
+/* Very wide screens: 4 across so photos do not become oversized */
+@media (min-width: 2200px) {
+  .pd-gallery .pd-gallery__track .pd-gallery__slide { flex-basis: calc((100% - 3 * 0.375rem) / 4); }
+}
+
+/* Projects page: the intro text was removed, so give the tabs room below the banner */
+.pj-jump { margin-top: 0; padding-top: clamp(2rem, 4vw, 3.5rem); }
+
+/* ===== Projects page: edge-to-edge photo tiles ===== */
+.pjt-section { background: #fff; }
+.pjt-labels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 1rem;
+  list-style: none;
+}
+.pjt-labels li {
+  padding: 0.625rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #333;
+  background: #f5f2ee;
+  border-radius: 999px;
+}
+.pjt-grid { display: flex; flex-wrap: wrap; }
+.pjt-tile {
+  position: relative;
+  display: block;
+  flex: 1 1 25%;
+  height: clamp(20rem, 27vw, 36rem);
+  overflow: hidden;
+  background: #212324;
+  color: #fff;
+}
+.pjt-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.pjt-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 12, 14, 0.72), rgba(10, 12, 14, 0.38) 45%, rgba(10, 12, 14, 0.62));
+}
+.pjt-title,
+.pjt-category,
+.pjt-more { position: absolute; z-index: 1; }
+.pjt-title {
+  top: 2rem;
+  left: 1.875rem;
+  right: 1.875rem;
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: #fff;
+}
+.pjt-title span { display: block; }
+.pjt-category {
+  left: 2rem;
+  bottom: 2rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.8125rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.pjt-more {
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  text-align: center;
+  background: rgba(145, 197, 236, 0.92);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.pjt-tile:hover .pjt-more,
+.pjt-tile:focus-visible .pjt-more { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.pjt-tile:hover img { transform: scale(1.04); }
+.pjt-tile:focus-visible { outline: 3px solid #91c5ec; outline-offset: -3px; }
+@media (hover: none) { .pjt-more { display: none; } }
+@media (max-width: 1199px) { .pjt-tile { flex-basis: 50%; height: clamp(20rem, 48vw, 32rem); } }
+@media (max-width: 575px) { .pjt-tile { flex-basis: 100%; height: 22rem; } }
+
+/* Desktop: four equal photos across. A gallery with only three photos lets them share
+   the full width, so there is never an empty space at the end of the row. */
+@media (min-width: 1200px) {
+  .pd-gallery .pd-gallery__track .pd-gallery__slide {
+    flex: 1 0 calc((100% - 3 * 0.375rem) / 4);
+  }
+}
+/* All photos already on screen (four or fewer): the arrows have nothing to do, so hide them */
+@media (min-width: 1200px) {
+  .pd-gallery:not(:has(.pd-gallery__slide:nth-child(5))) .pd-gallery__arrows { display: none; }
 }

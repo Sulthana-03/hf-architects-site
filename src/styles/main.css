@@ -45,12 +45,12 @@
   box-sizing: border-box;
 }
 *::-moz-selection {
-  color: #ffffff;
-  background-color: #1770c8;
+  color: #212324;
+  background-color: #91c5ec;
 }
 *::selection {
-  color: #ffffff;
-  background-color: #1770c8;
+  color: #212324;
+  background-color: #91c5ec;
 }
 
 html {
@@ -2236,8 +2236,8 @@ span {
   cursor: pointer;
   display: block;
   border-radius: 50px;
-  background-color: #cae6f7;
-  box-shadow: inset 0 0 0 8px #cae6f7;
+  background-color: #91c5ec;
+  box-shadow: inset 0 0 0 8px #91c5ec;
   z-index: 10000;
   opacity: 0;
   visibility: hidden;
@@ -3397,7 +3397,7 @@ span {
   background-color: transparent;
 }
 .header-three .navbar__sub-menu a {
-  border-bottom-color: #7fb3db;
+  border-bottom-color: #91c5ec;
 }
 .header-three .navbar__sub-menu a::before {
   background-color: #ffffff;
@@ -3690,7 +3690,7 @@ span {
   margin-inline: -0.2em -0.25em;
 }
 .hero__heading .cfc {
-  color: #467ab3;
+  color: #91c5ec;
 }
 
 .hero-two__thumb {
@@ -5435,7 +5435,7 @@ span {
   color: #fff;
 }
 .social-icons a:hover {
-  background-color: #72aad5;
+  background-color: #91c5ec;
   color: var(--template-bg);
   border: 1px solid var(--border-color);
 }
@@ -7461,7 +7461,7 @@ span {
 }
 
 .service-three__single {
-  border-bottom: 1px solid rgb(88 147 191);
+  border-bottom: 1px solid rgb(145 197 236);
 }
 .service-three__single:hover .service-three__inner {
   transform: translateX(0px);
@@ -7482,7 +7482,7 @@ span {
 }
 
 .t-border {
-  border-top: 1px solid rgb(88 147 191);
+  border-top: 1px solid rgb(145 197 236);
 }
 
 .service-three__content-wrapper {
@@ -13154,7 +13154,7 @@ padding-left: 2.1875rem;
 .philosophy-quote h4 {
     font-size: 1.25rem;
     line-height: 1.4;
-    color: #2b72a8;
+    color: #91c5ec;
     font-weight: normal;
     margin-bottom: 0.5rem;
 }

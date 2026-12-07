@@ -304,6 +304,7 @@ export const projects: Project[] = [
       { image: "/images/categories/cat-gfx-models.webp", alt: "White architectural massing model of a city block" },
       { image: "/images/services/service-graphics.webp", alt: "Coloured campus model with a landscaped plaza and figures" },
       { image: "/images/about/about-approach.webp", alt: "Detailed timber architectural scale model of a house" },
+      { image: "/images/projects/city-model-aerial.webp", alt: "Colourful town planning model with a palace, courtyard blocks and trees" },
     ],
   },
   {
@@ -341,6 +342,7 @@ export const projects: Project[] = [
       { image: "/images/categories/cat-gfx-elevation.webp", alt: "Repeating white fins and recessed glazing on a high-rise" },
       { image: "/images/about/about-expertise.webp", alt: "Glass honeycomb facade of a contemporary building" },
       { image: "/images/about/about-story.webp", alt: "White modern tower seen from below against a blue sky" },
+      { image: "/images/categories/cat-gfx-facade.webp", alt: "Faceted metal and glass facade panels" },
     ],
   },
   {
@@ -386,12 +388,21 @@ export const projectName = (p: Project) => `${p.title[0]} ${p.title[1]}`;
 export const projectLocation = (p: Project) => `${p.city}, ${p.country}`;
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
+/**
+ * Projects taken off the site's lists, links, sitemap and search results. Their data is kept and
+ * the page still opens from a direct address; remove the slug here to show one again.
+ */
+const unlisted = ["facade-pattern-design"];
+export const isListed = (p: Project) => !unlisted.includes(p.slug);
+export const listedProjects = projects.filter(isListed);
+
 /** Previous / next project (wrapping around) for the page-end navigation. */
 export function getAdjacent(slug: string) {
-  const i = projects.findIndex((p) => p.slug === slug);
+  const n = listedProjects.length;
+  const found = listedProjects.findIndex((p) => p.slug === slug);
   return {
-    prev: projects[(i - 1 + projects.length) % projects.length],
-    next: projects[(i + 1) % projects.length],
+    prev: listedProjects[found < 0 ? n - 1 : (found - 1 + n) % n],
+    next: listedProjects[(found + 1) % n],
   };
 }
 

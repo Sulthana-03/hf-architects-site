@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import imageSizes from "@/data/image-sizes.json";
-import { projects } from "@/data/projects";
+import { listedProjects } from "@/data/projects";
 import { services } from "@/data/services";
 import { navLinks } from "@/data/site";
 
@@ -31,7 +31,7 @@ export default function Prefetcher() {
         const pages = [
           ...navLinks.map((l) => l.href),
           ...services.map((s) => `/services/${s.slug}`),
-          ...projects.map((p) => `/projects/${p.slug}`),
+          ...listedProjects.map((p) => `/projects/${p.slug}`),
         ];
         for (const href of new Set(pages)) router.prefetch(href);
 

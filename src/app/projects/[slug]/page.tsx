@@ -10,6 +10,7 @@ import { site } from "@/data/site";
 import {
   getAdjacent,
   getProject,
+  isListed,
   projectDescription,
   projectLocation,
   projectName,
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const project = getProject(slug);
   if (!project) return {};
 
-  return pageMetadata({
+  const metadata = pageMetadata({
     title: projectName(project),
     description: projectDescription(project),
     path: `/projects/${project.slug}`,
@@ -36,6 +37,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     imageAlt: project.alt,
     type: "article",
   });
+  // unlisted projects stay out of search results
+  return isListed(project) ? metadata : { ...metadata, robots: { index: false } };
 }
 
 export default async function ProjectDetailsPage({ params }: { params: Params }) {
