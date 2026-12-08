@@ -842,31 +842,13 @@
 .ab-head .pd-heading {
   font-size: clamp(1.75rem, 4vw, 3.25rem);
   line-height: 1.15;
-  margin-bottom: 1.375rem;
+  margin-bottom: 0;
+  color: #a6a6a6; /* first line in light grey; the second line stays logo blue */
 }
 .ab-head .pd-heading span {
   display: block;
   color: #91c5ec;
 }
-.ab-facts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.625rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ab-facts li {
-  padding: 0.5rem 1.125rem;
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  color: #444;
-  background: #f5f2ee;
-  border: 1px solid #e7e1d9;
-  border-radius: 999px;
-}
-
 .ab-tabs {
   display: flex;
   justify-content: center;
@@ -904,7 +886,7 @@
 }
 .ab-tab.is-active {
   color: #fff;
-  background: #1f2226;
+  background: #91c5ec;
 }
 .ab-tab:focus-visible {
   outline: 2px solid #91c5ec;
@@ -2337,3 +2319,26 @@ a, button, input, textarea,
 @media (max-width: 767px) {
   section.ab-section.ab-section { padding-bottom: 1rem; }
 }
+
+/* Services page: section titles in the logo blue */
+.process-section .process-content h3,
+.pm-section #pm-title { color: #91c5ec; }
+
+/* Services page, side-by-side rows: the photos meet corner to corner, with no gap between them.
+   Each photo fills its row's height, so the corners still meet where the text is the taller side. */
+@media (min-width: 577px) {
+  .process-section .process-item.process-item { gap: 0; margin-bottom: 0; align-items: stretch; }
+  .process-section .process-image { align-self: stretch; }
+  .process-section .process-image img { width: 100%; height: 100%; object-fit: cover; }
+  .process-section .process-content { align-self: center; padding: 1.25rem clamp(1.25rem, 3vw, 2.25rem); }
+}
+
+/* Services rows: equal space above the title and below the last line. The empty line spacing above
+   the title's capitals and under the final baseline is trimmed, so the text centres by its letters. */
+@media (min-width: 577px) {
+  .process-section .process-content h3 { text-box: trim-start cap alphabetic; }
+  .process-section .process-content p { text-box: trim-end cap alphabetic; }
+}
+
+/* About page: the four tab titles (Our Story, Philosophy, Expertise, Approach) in the logo blue */
+.ab-section .ab-copy h3 { color: #91c5ec; }

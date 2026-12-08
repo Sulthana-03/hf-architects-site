@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Autoplay, EffectFade, Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
-import { ButtonLink } from "@/components/ui/Button";
 import Img from "@/components/ui/Img";
 import { heroSlides } from "@/data/home";
 
@@ -36,11 +35,6 @@ export default function HeroSlider() {
                     <div className="hero-three__single">
                       <h2 className="title-lg elicyon txt-light-fix">{slide.title}</h2>
                       <p className="txt-light-fix mt-30">{slide.text}</p>
-                      <div className="hero-three__cta">
-                        <ButtonLink href="/about" variant="quinary">
-                          Discover More
-                        </ButtonLink>
-                      </div>
                     </div>
                   </SwiperSlide>
                 ))}

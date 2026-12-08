@@ -4,9 +4,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import Img from "@/components/ui/Img";
 import { aboutBlocks } from "@/data/about";
 
-const facts = ["Established 2008", "Based in Kuwait", "Multidisciplinary practice"];
-
-/** About page: heading, key facts and four tabs (story, philosophy, expertise, approach), each with its own photo. */
+/** About page: heading and four tabs (story, philosophy, expertise, approach), each with its own photo. */
 export default function AboutAccordion() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -41,11 +39,6 @@ export default function AboutAccordion() {
           <h2 id="ab-title" className="pd-heading">
             We Shape Spaces. <span>We Create Experiences.</span>
           </h2>
-          <ul className="ab-facts">
-            {facts.map((fact) => (
-              <li key={fact}>{fact}</li>
-            ))}
-          </ul>
         </header>
 
         <div className="ab-tabs" role="tablist" aria-label="About HF Architects">
