@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLayoutEffect, useState } from "react";
 import Img from "@/components/ui/Img";
-import { listedProjects, type ProjectCategory } from "@/data/projects";
+import { listedProjects, projectName, type ProjectCategory } from "@/data/projects";
 
 const filters: ProjectCategory[] = ["Commercial", "Residential", "Graphics"];
 
@@ -24,7 +24,8 @@ const fromAddress = () => filters.find((f) => `#${f.toLowerCase()}` === window.l
 let documentHandled = false;
 
 /**
- * Projects page body: category buttons above an edge-to-edge grid of project photo tiles.
+ * Projects page body: category buttons above a two-column grid of project photos, each showing
+ * only its name; the whole photo links to the project.
  * Nothing is filtered out: each button moves its own category to the front. Commercial is
  * selected when the page opens. Another choice is kept in the address (/projects#residential), so Back from a project returns to it.
  * Refreshing the page starts again from Commercial.
@@ -73,17 +74,9 @@ export default function ProjectGrid() {
             <Img
               src={project.image}
               alt={project.alt}
-              sizes="(max-width: 575px) 100vw, (max-width: 1199px) 50vw, 25vw"
+              sizes="(max-width: 575px) 100vw, 50vw"
             />
-            <h2 className="pjt-title">
-              <span>{project.title[0]}</span> <span>{project.title[1]}</span>
-            </h2>
-            <span className="pjt-category">{project.category}</span>
-            <span className="pjt-more" aria-hidden="true">
-              Discover
-              <br />
-              More
-            </span>
+            <h2 className="pjt-title">{projectName(project)}</h2>
           </Link>
         ))}
       </div>
