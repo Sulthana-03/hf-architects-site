@@ -39,7 +39,7 @@ export default function PermitServices() {
                 </span>
               </button>
 
-              <div role="region" id={`pm-panel-${i}`} aria-labelledby={`pm-tab-${i}`} hidden={open !== i} className="pm-panel">
+              <div role="region" id={`pm-panel-${i}`} aria-labelledby={`pm-tab-${i}`} hidden={open !== i} className="pm-panel" dir="rtl" lang="ar">
                 <h3>{group.title}</h3>
                 <ul>
                   {group.items.map((item) => (

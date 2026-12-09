@@ -2359,3 +2359,14 @@ a, button, input, textarea,
 @media (hover: hover) {
   .pjt-tile:hover::after { background: rgba(10, 12, 14, 0.12); }
 }
+
+/* Permit lists are Arabic (right-to-left): bullets and padding follow the text direction */
+.pm-panel li {
+  padding: 0.875rem 1.375rem 0.875rem 0;
+  padding-inline: 1.375rem 0;
+}
+.pm-panel li::before {
+  left: auto;
+  inset-inline-start: 0;
+}
+.pm-panel li { font-size: 1.125rem; }

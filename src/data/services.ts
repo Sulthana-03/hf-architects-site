@@ -96,33 +96,34 @@ export const workProcess = [
   },
 ];
 
+/** Permit lists are shown in Arabic (right-to-left); the panel in PermitServices sets dir="rtl" lang="ar". */
 export const permitGroups = [
   {
-    title: "Kuwait Municipality Permits",
+    title: "تراخيص بلدية الكويت",
     items: [
-      "Issuance of new building permit",
-      "Issuance of modification/addition permit",
-      "Issuance of demolition permit",
-      "Issuance of car shelter permit",
-      "Issuance of garden permit",
+      "إصدار رخصة بناء جديد",
+      "إصدار رخصة تعديل / إضافة",
+      "إصدار رخصة هدم",
+      "إصدار رخصة مظلة سيارات",
+      "إصدار رخصة حديقة",
     ],
   },
   {
-    title: "Ministry of Electricity & Water & Renewable Energy Permits",
+    title: "تراخيص وزارة الكهرباء والماء والطاقة المتجددة",
     items: [
-      "Request for electricity connection",
-      "Request for power supply upgrade",
-      "Request to relocate cable and electricity meter",
-      "Request for temporary electricity connection / renewal / disconnection",
-      "Request for electricity disconnection",
-      "Preparation and approval of electrical drawings for connection / power supply upgrade",
+      "طلب توصيل التيار الكهربائي",
+      "طلب زيادة الحمل الكهربائي",
+      "طلب نقل الكابل وعداد الكهرباء",
+      "طلب توصيل تيار كهربائي مؤقت / تجديد / فصل",
+      "طلب فصل التيار الكهربائي",
+      "إعداد واعتماد المخططات الكهربائية للتوصيل / زيادة الحمل",
     ],
   },
   {
-    title: "Kuwait Fire Force Permits",
+    title: "تراخيص قوة الإطفاء العام",
     items: [
-      "Issuance of fire safety permit for new construction projects",
-      "Issuance of fire safety permit for modification/addition projects",
+      "إصدار موافقة السلامة من الحريق للمشاريع الإنشائية الجديدة",
+      "إصدار موافقة السلامة من الحريق لمشاريع التعديل / الإضافة",
     ],
   },
 ];
